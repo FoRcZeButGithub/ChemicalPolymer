@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d7a6f">
-<meta name="description" content="Memorize the 14 essential polymer structures with clear diagrams, memory tricks, active recall and quizzes.">
+<meta name="description" content="ท่องจำโครงสร้างพอลิเมอร์ 14 ชนิด ด้วยภาพโครงสร้าง เทคนิคช่วยจำ การทบทวน และแบบทดสอบ / Memorize the 14 essential polymer structures.">
 <title>Polymer 14</title>
 <style>
 /* =========================================================
@@ -51,7 +51,7 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Thai",sans-serif;
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai","Leelawadee UI","Sarabun",Tahoma,"Noto Sans",sans-serif;
   padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);
   -webkit-tap-highlight-color:transparent;
 }
@@ -79,6 +79,10 @@ p{margin:0}
   display:grid;place-items:center;flex:none
 }
 .icon-btn:hover{background:var(--surface-2)}
+.icon-btn.lang{font-weight:800;font-size:13px;letter-spacing:.02em;width:auto;min-width:44px;padding:0 10px}
+.top-actions{display:flex;gap:8px;flex:none}
+.ttl p .en{color:var(--muted)}
+.opt .o small .en{opacity:.85}
 .nav{
   position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);
   display:grid;grid-template-columns:repeat(4,1fr);padding:4px 6px calc(4px + env(safe-area-inset-bottom));
@@ -349,39 +353,42 @@ dialog.zoom::backdrop{background:rgba(0,0,0,.55)}
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#/study" aria-label="Polymer 14 home">
+    <a class="brand" href="#/study" data-route="study" aria-label="Polymer 14">
       <span class="brand-mark" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><circle cx="12" cy="11" r="2.6"/></svg>
       </span>
-      <span>Polymer 14<small>Essential structures</small></span>
+      <span>Polymer 14<small data-i18n="brandSub"></small></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#/study" data-route="study"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6M8 11h6"/></svg></span>Study</a>
-      <a href="#/recall" data-route="recall"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></span>Recall</a>
-      <a href="#/quiz" data-route="quiz"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span>Quiz</a>
-      <a href="#/progress" data-route="progress"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Progress</a>
+    <nav class="nav" id="nav">
+      <a href="#/study" data-route="study"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6M8 11h6"/></svg></span><span data-i18n="nav_study"></span></a>
+      <a href="#/recall" data-route="recall"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></span><span data-i18n="nav_recall"></span></a>
+      <a href="#/quiz" data-route="quiz"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span data-i18n="nav_quiz"></span></a>
+      <a href="#/progress" data-route="progress"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span data-i18n="nav_progress"></span></a>
     </nav>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme"></button>
+    <div class="top-actions">
+      <button class="icon-btn lang" id="langBtn" type="button"></button>
+      <button class="icon-btn" id="themeBtn" type="button"></button>
+    </div>
   </div>
 </header>
 
 <main id="main">
   <section id="view-study" data-view>
     <div class="view-head">
-      <h1>Study deck</h1>
-      <p>Browse all 14 structures. Flip each card between the repeating unit and its monomer(s).</p>
+      <h1 data-i18n="studyTitle"></h1>
+      <p data-i18n="studyDesc"></p>
     </div>
     <div class="toolbar">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search name, abbreviation, monomer…" autocomplete="off" aria-label="Search polymers">
-        <button class="clear" id="qClear" type="button" aria-label="Clear search" hidden>✕</button>
+        <input id="q" type="search" autocomplete="off">
+        <button class="clear" id="qClear" type="button" hidden>✕</button>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="chips" id="chips" role="group"></div>
       <div class="result-count" id="count" aria-live="polite"></div>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>No polymers match. Try another search or filter.</p>
+    <p class="empty" id="empty" data-i18n="empty" hidden></p>
   </section>
 
   <section id="view-recall" data-view hidden></section>
@@ -392,14 +399,14 @@ dialog.zoom::backdrop{background:rgba(0,0,0,.55)}
 <dialog class="zoom" id="zoom" aria-labelledby="zoomTitle">
   <div class="zoom-in">
     <div class="zoom-bar">
-      <h3 id="zoomTitle">Structure</h3>
-      <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+      <h3 id="zoomTitle"></h3>
+      <button class="icon-btn" type="button" data-close id="zoomClose">✕</button>
     </div>
     <div class="zoom-body" id="zoomBody"></div>
     <div class="zoom-ctl">
-      <button class="icon-btn" type="button" data-z="-1" aria-label="Zoom out">−</button>
-      <input type="range" id="zoomRange" min="0.6" max="3.5" step="0.1" value="1.5" aria-label="Zoom level">
-      <button class="icon-btn" type="button" data-z="1" aria-label="Zoom in">+</button>
+      <button class="icon-btn" type="button" data-z="-1" id="zoomOut">−</button>
+      <input type="range" id="zoomRange" min="0.6" max="3.5" step="0.1" value="1.5">
+      <button class="icon-btn" type="button" data-z="1" id="zoomIn">+</button>
     </div>
   </div>
 </dialog>
@@ -411,7 +418,7 @@ dialog.zoom::backdrop{background:rgba(0,0,0,.55)}
 /* =========================================================
    1. Tiny chemical-structure engine (pure SVG)
    ========================================================= */
-const L = 46;                       // standard bond length (px in viewBox units)
+const L = 46;                       // standard bond length (viewBox units)
 const CHW = {H:13.6,C:13.6,N:13.6,O:14.6,F:11.6,l:5,'(':6.5,')':6.5};
 const cw = ch => /[0-9]/.test(ch) ? 7.6 : (CHW[ch] ?? 12.5);
 const lw = t => [...t].reduce((a, c) => a + cw(c), 0);
@@ -676,15 +683,117 @@ function peSchematic(){
   const ld = [zig(8, 54, 0, 24), zig(44, 54, -60, 4), zig(62, 36, -10, 4), zig(98, 54, 60, 5), zig(108, 72, 150, 3),
     zig(152, 54, -55, 5), zig(170, 26, 20, 3), zig(196, 54, 70, 4), zig(62, 54, 120, 3)].map(d => `<path d="${d}"/>`).join('');
   return `<div class="pe-compare">
-    <figure><svg viewBox="0 0 232 96" aria-label="HDPE: straight chains packed side by side">${hd}</svg>
-      <figcaption><b>HDPE · linear</b>Chains stack tightly → dense, stiff (milk jugs, pipes) · ♻ 2</figcaption></figure>
-    <figure><svg viewBox="0 0 232 96" aria-label="LDPE: branched chain">${ld}</svg>
-      <figcaption><b>LDPE · branched</b>Branches keep chains apart → light, soft (cling film, bags) · ♻ 4</figcaption></figure>
+    <figure><svg viewBox="0 0 232 96" aria-label="HDPE">${hd}</svg>
+      <figcaption><b>${T('hdT')}</b>${T('hdD')}</figcaption></figure>
+    <figure><svg viewBox="0 0 232 96" aria-label="LDPE">${ld}</svg>
+      <figcaption><b>${T('ldT')}</b>${T('ldD')}</figcaption></figure>
   </div>`;
 }
 
 /* =========================================================
-   2. Polymer data
+   2. Language strings (Thai default, English available)
+   ========================================================= */
+const I18N = {
+  th:{
+    brandSub:'โครงสร้างพอลิเมอร์ที่ต้องรู้', nav_study:'ศึกษา', nav_recall:'ทบทวน', nav_quiz:'แบบทดสอบ', nav_progress:'ความคืบหน้า',
+    routes:{study:'ศึกษา', recall:'ทบทวน', quiz:'แบบทดสอบ', progress:'ความคืบหน้า'},
+    studyTitle:'คลังการ์ดศึกษา', studyDesc:'ดูโครงสร้างพอลิเมอร์ทั้ง 14 ชนิด และสลับการ์ดระหว่าง “หน่วยซ้ำ” กับ “มอนอเมอร์” ได้',
+    searchPh:'ค้นหาชื่อ ตัวย่อ มอนอเมอร์ ของใช้…', searchAria:'ค้นหาพอลิเมอร์', clear:'ล้างคำค้น', filterAria:'กรองตามหมวด',
+    count:n => `แสดง ${n} จาก 14 ชนิด`, empty:'ไม่พบพอลิเมอร์ที่ตรงกัน ลองค้นหาหรือเลือกตัวกรองอื่น',
+    filters:{all:'ทั้งหมด 14', addition:'แบบเติม', condensation:'แบบควบแน่น', hydrocarbon:'มีแค่ C กับ H', halogen:'มีแฮโลเจน (Cl, F)', oxygen:'หมู่ที่มีออกซิเจน', nitrogen:'หมู่ที่มีไนโตรเจน', ring:'มีวงในโครงสร้าง', thermoset:'เทอร์โมเซต'},
+    type:{addition:'แบบเติม', condensation:'แบบควบแน่น'}, typeLong:{addition:'พอลิเมอร์แบบเติม', condensation:'พอลิเมอร์แบบควบแน่น'},
+    set:{Thermoplastic:'เทอร์โมพลาสติก', Thermoset:'เทอร์โมเซต'}, code:c => `♻ รหัส ${c}`,
+    ru:'หน่วยซ้ำ', mono:m => m ? 'มอนอเมอร์ (2 ชนิด)' : 'มอนอเมอร์', viewAria:'มุมมองโครงสร้าง', zoomAria:'ขยายโครงสร้าง', swipe:'← ปัดเพื่อดูทั้งหมด →',
+    network:'ส่วนหนึ่งของโครงข่าย (เชื่อมขวาง)',
+    memTitle:'เทคนิคช่วยจำ', memKey:'หมู่ฟังก์ชันสำคัญ', memObj:'ของใช้ในชีวิตประจำวัน', memMn:'วิธีจำ', memWarn:'มักสับสนกับ',
+    eqAdd:'แบบเติม: พันธะ C=C เปิดออกแล้วต่อกันเป็นสาย ไม่มีสารใดหลุดออก',
+    eqCond:'แบบควบแน่น: ทุกครั้งที่เกิดพันธะใหม่ จะมีโมเลกุลเล็ก (H₂O) หลุดออกมา',
+    eqNylon6:'เกิดพอลิเอไมด์โดยการเปิดวง (หรือควบแน่นจากกรด 6-อะมิโนเฮกซาโนอิก โดยเสีย H₂O)',
+    st:{new:'ใหม่', mastered:'จำได้แม่น', reviewing:'กำลังทบทวน', forgot:'ลืม'},
+    hdT:'HDPE · สายตรง', hdD:'สายโซ่เรียงชิดกันแน่น → หนาแน่น แข็ง (แกลลอนนม ท่อ) · ♻ 2',
+    ldT:'LDPE · มีกิ่งก้าน', ldD:'กิ่งทำให้สายโซ่อยู่ห่างกัน → เบา นิ่ม (ฟิล์มห่ออาหาร ถุง) · ♻ 4',
+    recallTitle:'ทบทวนแบบดึงความจำ', recallDesc:'นึกคำตอบในใจก่อน แล้วค่อยเปิดเฉลยและให้คะแนนตัวเองตามจริง',
+    prompt:'รูปแบบโจทย์', s2n:'โครงสร้าง → ชื่อ', n2s:'ชื่อ → โครงสร้าง', recallDirAria:'ทิศทางการทบทวน',
+    deck:'ชุดการ์ด', deckAll:'ทั้งหมด 14', deckDue:'ยังจำไม่แม่น', deckForgot:'เฉพาะที่ลืม', deckAria:'เลือกชุดการ์ด',
+    legend:(m, r, f, n) => [`จำได้แม่น ${m}`, `กำลังทบทวน ${r}`, `ลืม ${f}`, `ยังไม่ได้ทำ ${n}`],
+    card:(i, n) => `การ์ด ${i} / ${n}`, whichRU:'พอลิเมอร์ใดมีหน่วยซ้ำนี้?', hintBtn:'ขอคำใบ้? ดูมอนอเมอร์', hintLbl:'คำใบ้ — มอนอเมอร์:',
+    n2sQ:'นึกถึงหน่วยซ้ำและหมู่ฟังก์ชันสำคัญของ:', reveal:'แตะเพื่อเฉลย', revealS2N:'ชื่อ + เทคนิคช่วยจำ', revealN2S:'โครงสร้าง + มอนอเมอร์ + เทคนิคช่วยจำ',
+    kbdReveal:'กด Space เพื่อเฉลย', rateQ:'คุณจำได้ดีแค่ไหน?', rateAria:'ให้คะแนนความจำ',
+    rateF:'ลืม', rateFs:'ขอดูอีกเร็วๆ นี้', rateR:'กำลังทบทวน', rateRs:'เกือบได้แล้ว', rateM:'จำได้แม่น', rateMs:'รู้แน่นอน',
+    kbdRate:'แป้นลัด: 1 ลืม · 2 กำลังทบทวน · 3 จำได้แม่น', roundDone:'จบรอบแล้ว!',
+    roundSum:t => `จำได้แม่น ${t.mastered} · กำลังทบทวน ${t.reviewing} · ลืม ${t.forgot}`, newRound:'เริ่มรอบใหม่',
+    emptyDeck:'ไม่มีการ์ดในชุดนี้ 🎉', emptyDeckD:'เลือก “ทั้งหมด 14” เพื่อฝึกต่อ',
+    quizTitle:'แบบทดสอบ', quizDesc:'ข้อสอบปรนัย พร้อมคำอธิบายทันทีหลังตอบแต่ละข้อ', qTypes:'ประเภทคำถาม', qLen:'จำนวนข้อ', qLenAria:'จำนวนข้อ', qStart:'เริ่มทำแบบทดสอบ',
+    qStats:(b, r, a) => `คะแนนสูงสุด <b>${b}%</b> · ทำไปแล้ว ${r} ครั้ง · ตอบถูกสะสม ${a}%`,
+    qt:{struct:['โครงสร้าง → ชื่อ', 'ระบุพอลิเมอร์จากภาพหน่วยซ้ำ'], mono:['มอนอเมอร์ → พอลิเมอร์', 'มอนอเมอร์เหล่านี้สร้างพอลิเมอร์ใด'], group:['ชื่อ → หมู่สำคัญ', 'เลือกหมู่ฟังก์ชันที่เป็นเอกลักษณ์'], mononame:['ชื่อ → มอนอเมอร์', 'เลือกมอนอเมอร์ที่ถูกต้อง'], object:['ของใช้ → พอลิเมอร์', 'ของชิ้นนี้ทำจากพลาสติกชนิดใด'], type:['แบบเติม หรือ ควบแน่น?', 'จำแนกวิธีการเกิดพอลิเมอร์']},
+    qStruct:'พอลิเมอร์ใดมีหน่วยซ้ำนี้?', qMono:m => m ? 'มอนอเมอร์เหล่านี้สร้างพอลิเมอร์ใด?' : 'มอนอเมอร์นี้สร้างพอลิเมอร์ใด?',
+    qGroup:(n, a) => `ลักษณะโครงสร้างสำคัญของ<br><b>${n}</b> (${a}) คืออะไร?`, qMonoName:(n, a) => `มอนอเมอร์ของ<br><b>${n}</b> (${a}) คืออะไร?`,
+    qObject:o => `พอลิเมอร์ใดใช้ทำ<br><b>${o}</b>?`, qType:(n, a) => `<b>${n}</b> (${a}) เป็นพอลิเมอร์แบบเติมหรือแบบควบแน่น?`,
+    optAdd:'แบบเติม', optAddS:'พันธะ C=C เปิดออก ไม่มีสารหลุดออก', optCond:'แบบควบแน่น', optCondS:'มีโมเลกุลเล็ก (H₂O) หลุดออก',
+    kbdQuiz:'แป้นลัด: A–D หรือ 1–4', answersAria:'ตัวเลือก', correct:'✓ ถูกต้อง!', wrong:x => `✗ ยังไม่ใช่ — คำตอบคือ ${x}`,
+    youPicked:(n, k) => `คุณเลือก <b>${n}</b>: ${k}`, next:'ข้อถัดไป →', results:'ดูผลคะแนน', yourScore:'คะแนนของคุณ',
+    scoreSub:(s, n) => `ถูก ${s} จาก ${n} ข้อ`, pb:' · 🏆 สถิติใหม่!', best:x => ` · สูงสุด ${x}%`, reviewThese:'ควรทบทวน', flawless:'ถูกทุกข้อ! 🎉',
+    tryAgain:'ทำอีกครั้ง', changeSettings:'เปลี่ยนการตั้งค่า',
+    progTitle:'ความคืบหน้าของคุณ', progDesc:'บันทึกอัตโนมัติในเบราว์เซอร์ของเครื่องนี้', quizAcc:'ความแม่นยำแบบทดสอบ', bestShort:x => ` · สูงสุด ${x}%`,
+    allPolys:'พอลิเมอร์ทั้งหมด', quizRec:(c, n) => `ทดสอบ ${c}/${n}`, noQuiz:'ยังไม่เคยทดสอบ', reset:'รีเซ็ต',
+    resetRecall:'ล้างระดับความจำทั้งหมด', resetQuiz:'ล้างสถิติแบบทดสอบ',
+    confirmRecall:'ล้างระดับ จำได้แม่น / กำลังทบทวน / ลืม ทั้งหมดหรือไม่?', confirmQuiz:'ล้างสถิติแบบทดสอบและคะแนนสูงสุดทั้งหมดหรือไม่?', resetDone:'รีเซ็ตเรียบร้อย',
+    themeNames:{system:'ตามระบบ', light:'สว่าง', dark:'มืด'}, theme:t => `ธีม: ${t}`, langAria:'เปลี่ยนภาษาเป็น English', langLabel:'EN', langToast:'ภาษาไทย',
+    zoomTitle:(n, ru, m) => `${n} — ${ru ? 'หน่วยซ้ำ' : 'มอนอเมอร์'}`, zoomOut:'ย่อ', zoomIn:'ขยาย', zoomLevel:'ระดับการขยาย', close:'ปิด', nameNote:'',
+    unstable:'⚠ '
+  },
+  en:{
+    brandSub:'Essential structures', nav_study:'Study', nav_recall:'Recall', nav_quiz:'Quiz', nav_progress:'Progress',
+    routes:{study:'Study', recall:'Recall', quiz:'Quiz', progress:'Progress'},
+    studyTitle:'Study deck', studyDesc:'Browse all 14 structures. Flip each card between the repeating unit and its monomer(s).',
+    searchPh:'Search name, abbreviation, monomer…', searchAria:'Search polymers', clear:'Clear search', filterAria:'Filter by category',
+    count:n => `${n} of 14 polymers`, empty:'No polymers match. Try another search or filter.',
+    filters:{all:'All 14', addition:'Addition', condensation:'Condensation', hydrocarbon:'C & H only', halogen:'Halogen (Cl, F)', oxygen:'Oxygen groups', nitrogen:'Nitrogen groups', ring:'Has a ring', thermoset:'Thermoset'},
+    type:{addition:'Addition', condensation:'Condensation'}, typeLong:{addition:'Addition polymer', condensation:'Condensation polymer'},
+    set:{Thermoplastic:'Thermoplastic', Thermoset:'Thermoset'}, code:c => `♻ Code ${c}`,
+    ru:'Repeating unit', mono:m => m ? 'Monomers' : 'Monomer', viewAria:'Structure view', zoomAria:'Enlarge structure', swipe:'← swipe to see all →',
+    network:'Network fragment (cross-linked)',
+    memTitle:'Memory trick', memKey:'Key functional group', memObj:'Everyday objects', memMn:'Mnemonic', memWarn:'Commonly confused with',
+    eqAdd:'Addition: the C=C opens up and units join — nothing is lost.',
+    eqCond:'Condensation: each new link releases a small molecule (H₂O).',
+    eqNylon6:'Ring-opening polyamide (also made by condensing 6-aminohexanoic acid, losing H₂O).',
+    st:{new:'New', mastered:'Mastered', reviewing:'Reviewing', forgot:'Forgot'},
+    hdT:'HDPE · linear', hdD:'Chains stack tightly → dense, stiff (milk jugs, pipes) · ♻ 2',
+    ldT:'LDPE · branched', ldD:'Branches keep chains apart → light, soft (cling film, bags) · ♻ 4',
+    recallTitle:'Active recall', recallDesc:'Picture the answer in your head first, then reveal and rate yourself honestly.',
+    prompt:'Prompt', s2n:'Structure → Name', n2s:'Name → Structure', recallDirAria:'Recall direction',
+    deck:'Deck', deckAll:'All 14', deckDue:'Not mastered', deckForgot:'Forgot only', deckAria:'Which cards',
+    legend:(m, r, f, n) => [`${m} mastered`, `${r} reviewing`, `${f} forgot`, `${n} new`],
+    card:(i, n) => `Card ${i} / ${n}`, whichRU:'Which polymer has this repeating unit?', hintBtn:'Need a hint? Show monomer', hintLbl:'Hint — monomer(s):',
+    n2sQ:'Recall the repeating unit and its key group:', reveal:'Tap to reveal', revealS2N:'name + memory trick', revealN2S:'structure + monomers + memory trick',
+    kbdReveal:'Press Space to reveal', rateQ:'How well did you know it?', rateAria:'Rate your recall',
+    rateF:'Forgot', rateFs:'see again soon', rateR:'Reviewing', rateRs:'almost there', rateM:'Mastered', rateMs:'knew it cold',
+    kbdRate:'Keys: 1 Forgot · 2 Reviewing · 3 Mastered', roundDone:'Round complete!',
+    roundSum:t => `${t.mastered} mastered · ${t.reviewing} reviewing · ${t.forgot} forgot`, newRound:'Start a new round',
+    emptyDeck:'Nothing in this deck 🎉', emptyDeckD:'Choose “All 14” to keep practising.',
+    quizTitle:'Quick quiz', quizDesc:'Multiple choice with an instant explanation after every answer.', qTypes:'Question types', qLen:'Number of questions', qLenAria:'Quiz length', qStart:'Start quiz',
+    qStats:(b, r, a) => `Best score: <b>${b}%</b> · ${r} quiz${r > 1 ? 'zes' : ''} taken · lifetime accuracy ${a}%`,
+    qt:{struct:['Structure → Name', 'Identify the polymer from its repeating unit diagram'], mono:['Monomer → Polymer', 'Which polymer do these starting monomers make?'], group:['Name → Key group', 'Pick the defining functional group'], mononame:['Name → Monomer', 'Choose the correct starting monomer(s)'], object:['Everyday object → Polymer', 'Which plastic is it made of?'], type:['Addition or Condensation?', 'Classify how the polymer forms']},
+    qStruct:'Which polymer has this repeating unit?', qMono:m => `Which polymer is made from ${m ? 'these monomers' : 'this monomer'}?`,
+    qGroup:(n, a) => `What is the key structural feature of<br><b>${n}</b> (${a})?`, qMonoName:(n, a) => `Which monomer(s) make<br><b>${n}</b> (${a})?`,
+    qObject:o => `Which polymer is used to make<br><b>${o}</b>?`, qType:(n, a) => `Is <b>${n}</b> (${a}) an addition or a condensation polymer?`,
+    optAdd:'Addition', optAddS:'C=C opens, nothing lost', optCond:'Condensation', optCondS:'small molecule (H₂O) released',
+    kbdQuiz:'Keys: A–D or 1–4', answersAria:'Answer options', correct:'✓ Correct!', wrong:x => `✗ Not quite — it’s ${x}`,
+    youPicked:(n, k) => `You picked <b>${n}</b>: ${k}.`, next:'Next question →', results:'See results', yourScore:'Your score',
+    scoreSub:(s, n) => `${s} / ${n} correct`, pb:' · 🏆 personal best!', best:x => ` · best ${x}%`, reviewThese:'Review these', flawless:'Flawless — every answer correct! 🎉',
+    tryAgain:'Try again', changeSettings:'Change settings',
+    progTitle:'Your progress', progDesc:'Saved automatically on this device.', quizAcc:'Quiz accuracy', bestShort:x => ` · best ${x}%`,
+    allPolys:'All polymers', quizRec:(c, n) => `${c}/${n} quiz`, noQuiz:'no quiz yet', reset:'Reset',
+    resetRecall:'Reset confidence ratings', resetQuiz:'Reset quiz statistics',
+    confirmRecall:'Clear all Mastered / Reviewing / Forgot ratings?', confirmQuiz:'Clear all quiz statistics and best score?', resetDone:'Progress reset',
+    themeNames:{system:'System', light:'Light', dark:'Dark'}, theme:t => `Theme: ${t}`, langAria:'เปลี่ยนเป็นภาษาไทย', langLabel:'ไทย', langToast:'English',
+    zoomTitle:(n, ru, m) => `${n} — ${ru ? 'repeating unit' : 'monomer' + (m ? 's' : '')}`, zoomOut:'Zoom out', zoomIn:'Zoom in', zoomLevel:'Zoom level', close:'Close',
+    unstable:'⚠ '
+  }
+};
+
+/* =========================================================
+   3. Polymer data (English base + Thai overrides)
    ========================================================= */
 const H4 = ['H', 'H', 'H', 'H'];
 const P = [
@@ -698,7 +807,12 @@ const P = [
   mnem:'PE = “Plain Ethylene” — two carbons, four H, zero decoration. HDPE: neat stack of straight spaghetti → Heavy & Hard. LDPE: tangled bush of branches → Light & Loose.',
   extra:'ldpe',
   confused:[{id:'pp', tip:'PP has a CH₃ on every second carbon; PE has only H.'},{id:'ptfe', tip:'Same C–C skeleton, but PTFE swaps every H for F.'}],
-  ru:() => vinyl(H4, true), monos:[{name:'Ethene', f:'CH₂=CH₂', s:() => vinyl(H4, false)}]
+  ru:() => vinyl(H4, true), monos:[{name:'Ethene', f:'CH₂=CH₂', s:() => vinyl(H4, false)}],
+  th:{name:'พอลิเอทิลีน', mono:'เอทีน (เอทิลีน)', key:'มีแค่ C กับ H — ทุกตำแหน่งเป็น H',
+    cue:'เป็น “แม่แบบเปล่า” ไม่มีอะไรห้อยจากสายโซ่ เปลี่ยน H หนึ่งตัวก็กลายเป็น PP (CH₃), PVC (Cl), PS (วงเบนซีน)…',
+    objects:['ถุงพลาสติกบาง','ฟิล์มห่ออาหาร','แกลลอนนม','ขวดบีบ'],
+    mnem:'PE = เอทิลีนเปล่าๆ — คาร์บอน 2 ตัว H 4 ตัว ไม่มีอะไรประดับ · HDPE: เส้นสปาเกตตีตรงๆ เรียงชิดกัน → หนาแน่น แข็ง · LDPE: กิ่งก้านพันกันยุ่ง → เบา นิ่ม',
+    confused:['PP มี CH₃ ที่คาร์บอนเว้นตัว ส่วน PE มีแค่ H','โครงคาร์บอนเหมือนกัน แต่ PTFE เปลี่ยน H ทุกตัวเป็น F'], monos:['เอทีน (เอทิลีน)']}
 },
 {
   id:'pp', n:2, name:'Polypropylene', abbr:'PP', aka:'polypropene', type:'addition', set:'Thermoplastic', code:'5',
@@ -709,7 +823,12 @@ const P = [
   objects:['yogurt tubs','microwave-safe food boxes','car bumpers','ropes'],
   mnem:'“Propylene is Pointy” — every second carbon sticks out a little CH₃ finger. 3 carbons in propene.',
   confused:[{id:'pe', tip:'PE has no CH₃ — only H.'},{id:'pmma', tip:'PMMA also has a backbone CH₃, but the same carbon also carries –COOCH₃.'}],
-  ru:() => vinyl(['H', 'H', 'H', 'CH3'], true, [3]), monos:[{name:'Propene', f:'CH₂=CH–CH₃', s:() => vinyl(['H', 'H', 'H', 'CH3'], false, [3])}]
+  ru:() => vinyl(['H', 'H', 'H', 'CH3'], true, [3]), monos:[{name:'Propene', f:'CH₂=CH–CH₃', s:() => vinyl(['H', 'H', 'H', 'CH3'], false, [3])}],
+  th:{name:'พอลิโพรพิลีน', mono:'โพรพีน (โพรพิลีน)', key:'หมู่เมทิล –CH₃ ที่คาร์บอนเว้นตัว',
+    cue:'โพรพีนมีคาร์บอน 3 ตัว: 2 ตัวเป็นสายหลัก อีก 1 ตัวห้อยออกมาเป็น CH₃',
+    objects:['ถ้วยโยเกิร์ต','กล่องอาหารเข้าไมโครเวฟได้','กันชนรถยนต์','เชือก'],
+    mnem:'“โพรพิลีนมีติ่ง” — คาร์บอนเว้นตัวยื่นนิ้วเล็กๆ CH₃ ออกมา (โพรพีนมี 3 คาร์บอน)',
+    confused:['PE ไม่มี CH₃ — มีแค่ H','PMMA ก็มี CH₃ บนสายหลัก แต่คาร์บอนตัวเดียวกันยังมี –COOCH₃ ด้วย'], monos:['โพรพีน (โพรพิลีน)']}
 },
 {
   id:'pvc', n:3, name:'Polyvinyl chloride', abbr:'PVC', aka:'vinyl', type:'addition', set:'Thermoplastic', code:'3',
@@ -718,9 +837,14 @@ const P = [
   key:'Chlorine –Cl on every other carbon',
   cue:'The only one of the 14 with chlorine. One H of PE swapped for Cl.',
   objects:['water & drain pipes','window frames','cable insulation','vinyl flooring'],
-  mnem:'PVC = “Pipes Very Chlorinated” — picture green chlorine gas flowing through a grey PVC pipe.',
+  mnem:'PVC = “Pipes Very Chlorinated” — picture chlorinated tap water flowing through a PVC pipe.',
   confused:[{id:'ptfe', tip:'PTFE is ALL fluorine (4 per unit); PVC has just one Cl per unit.'},{id:'pva', tip:'Same “vinyl” name, but PVA carries –OH, not –Cl.'}],
-  ru:() => vinyl(['H', 'H', 'H', 'Cl'], true, [3]), monos:[{name:'Chloroethene (vinyl chloride)', f:'CH₂=CHCl', s:() => vinyl(['H', 'H', 'H', 'Cl'], false, [3])}]
+  ru:() => vinyl(['H', 'H', 'H', 'Cl'], true, [3]), monos:[{name:'Chloroethene (vinyl chloride)', f:'CH₂=CHCl', s:() => vinyl(['H', 'H', 'H', 'Cl'], false, [3])}],
+  th:{name:'พอลิไวนิลคลอไรด์', mono:'คลอโรเอทีน (ไวนิลคลอไรด์)', key:'คลอรีน –Cl ที่คาร์บอนเว้นตัว',
+    cue:'เป็นชนิดเดียวใน 14 ชนิดที่มีคลอรีน คือเปลี่ยน H ของ PE หนึ่งตัวเป็น Cl',
+    objects:['ท่อน้ำประปาและท่อระบายน้ำ','กรอบหน้าต่าง','ฉนวนหุ้มสายไฟ','กระเบื้องยางปูพื้น'],
+    mnem:'ท่อ PVC สีฟ้า + Cl — นึกถึงน้ำประปาที่เติมคลอรีนไหลผ่านท่อ PVC',
+    confused:['PTFE เป็นฟลูออรีนทั้งหมด (4 ตัวต่อหน่วย) ส่วน PVC มี Cl แค่ 1 ตัวต่อหน่วย','ชื่อมี “ไวนิล” เหมือนกัน แต่ PVA มี –OH ไม่ใช่ –Cl'], monos:['คลอโรเอทีน (ไวนิลคลอไรด์)']}
 },
 {
   id:'ps', n:4, name:'Polystyrene', abbr:'PS', aka:'Styrofoam (foamed)', type:'addition', set:'Thermoplastic', code:'6',
@@ -728,10 +852,15 @@ const P = [
   mono:'Styrene (phenylethene)', ruF:'–[CH₂–CH(C₆H₅)]ₙ–', eq:'n CH₂=CH–C₆H₅ → –[CH₂–CH(C₆H₅)]ₙ–',
   key:'Phenyl ring –C₆H₅ hanging off the chain',
   cue:'One H of PE swapped for a whole benzene ring. The ring is a SIDE group, not part of the backbone.',
-  objects:['foam cups','packing peanuts','CD / DVD cases','disposable cutlery'],
+  objects:['foam food boxes','packing peanuts','CD / DVD cases','disposable cutlery'],
   mnem:'Styrene → Styrofoam: picture a hexagon-shaped foam cup dangling from every second carbon.',
   confused:[{id:'pet', tip:'PET’s benzene ring sits IN the backbone; PS’s ring hangs off the side.'},{id:'bakelite', tip:'Bakelite’s rings carry –OH and are linked by CH₂ bridges into a network.'}],
-  ru:() => vinyl(['H', 'H', 'H', 'Ph'], true, [3]), monos:[{name:'Styrene (phenylethene)', f:'CH₂=CH–C₆H₅', s:() => vinyl(['H', 'H', 'H', 'Ph'], false, [3])}]
+  ru:() => vinyl(['H', 'H', 'H', 'Ph'], true, [3]), monos:[{name:'Styrene (phenylethene)', f:'CH₂=CH–C₆H₅', s:() => vinyl(['H', 'H', 'H', 'Ph'], false, [3])}],
+  th:{name:'พอลิสไตรีน', mono:'สไตรีน (ฟีนิลเอทีน)', key:'วงฟีนิล –C₆H₅ ห้อยจากสายโซ่',
+    cue:'เปลี่ยน H ของ PE หนึ่งตัวเป็นวงเบนซีนทั้งวง วงนี้เป็น “หมู่ข้าง” ไม่ได้อยู่ในสายหลัก',
+    objects:['กล่องโฟมใส่อาหาร','โฟมกันกระแทก','กล่องซีดี/ดีวีดี','ช้อนส้อมพลาสติกใช้แล้วทิ้ง'],
+    mnem:'สไตรีน → สไตโรโฟม: นึกภาพกล่องโฟมรูปหกเหลี่ยมห้อยจากคาร์บอนเว้นตัว',
+    confused:['วงเบนซีนของ PET อยู่ “ใน” สายหลัก ส่วนของ PS ห้อยอยู่ด้านข้าง','วงของเบกาไลต์มี –OH และเชื่อมกันด้วยสะพาน CH₂ เป็นโครงข่าย'], monos:['สไตรีน (ฟีนิลเอทีน)']}
 },
 {
   id:'ptfe', n:5, name:'Polytetrafluoroethylene', abbr:'PTFE', aka:'Teflon', type:'addition', set:'Thermoplastic', code:'',
@@ -742,7 +871,12 @@ const P = [
   objects:['non-stick frying pans','plumber’s thread-seal tape','Gore-Tex membranes'],
   mnem:'“Tetra-Fluoro” = Teflon in Full F-armour: four Fs per carbon pair, so nothing can stick to it.',
   confused:[{id:'pe', tip:'Same skeleton — PE has H where PTFE has F.'},{id:'pvc', tip:'PVC has only one halogen (Cl) per unit.'}],
-  ru:() => vinyl(['F', 'F', 'F', 'F'], true, [0, 1, 2, 3]), monos:[{name:'Tetrafluoroethene', f:'CF₂=CF₂', s:() => vinyl(['F', 'F', 'F', 'F'], false, [0, 1, 2, 3])}]
+  ru:() => vinyl(['F', 'F', 'F', 'F'], true, [0, 1, 2, 3]), monos:[{name:'Tetrafluoroethene', f:'CF₂=CF₂', s:() => vinyl(['F', 'F', 'F', 'F'], false, [0, 1, 2, 3])}],
+  th:{name:'พอลิเตตระฟลูออโรเอทิลีน', mono:'เตตระฟลูออโรเอทีน', key:'ฟลูออรีนครบทั้ง 4 ตำแหน่ง — ไม่มี H เลย',
+    cue:'เอา PE มาเปลี่ยน H ทุกตัวเป็น F พันธะ C–F แข็งแรงมาก → ลื่นและไม่ทำปฏิกิริยา',
+    objects:['กระทะเคลือบกันติด','เทปพันเกลียวประปา','เมมเบรน Gore-Tex'],
+    mnem:'“เตตระ-ฟลูออโร” = เทฟลอนใส่ชุดเกราะ F เต็มตัว: F สี่ตัวต่อคาร์บอนหนึ่งคู่ เลยไม่มีอะไรติด',
+    confused:['โครงเหมือนกัน — PE มี H ตรงที่ PTFE มี F','PVC มีแฮโลเจน (Cl) แค่ 1 ตัวต่อหน่วย'], monos:['เตตระฟลูออโรเอทีน']}
 },
 {
   id:'pmma', n:6, name:'Polymethyl methacrylate', abbr:'PMMA', aka:'Acrylic · Perspex · Plexiglas', type:'addition', set:'Thermoplastic', code:'',
@@ -753,7 +887,12 @@ const P = [
   objects:['Perspex / Plexiglas sheets','aquarium windows','car tail-lights','sneeze guards'],
   mnem:'Methyl METHacrylate = two “meth”s → two CH₃ groups: one on the chain, one at the tail of the ester. Clear as glass → “acrylic glass”.',
   confused:[{id:'pvac', tip:'Ester is flipped! PMMA: chain–C(=O)–O–CH₃. PVAc: chain–O–C(=O)–CH₃.'},{id:'pan', tip:'Both are called “acrylic”: PMMA = acrylic GLASS, PAN = acrylic FIBRE.'}],
-  ru:() => vinyl(['H', 'H', 'CH3', 'COOCH3'], true, [2, 3]), monos:[{name:'Methyl methacrylate', f:'CH₂=C(CH₃)COOCH₃', s:() => vinyl(['H', 'H', 'CH3', 'COOCH3'], false, [2, 3])}]
+  ru:() => vinyl(['H', 'H', 'CH3', 'COOCH3'], true, [2, 3]), monos:[{name:'Methyl methacrylate', f:'CH₂=C(CH₃)COOCH₃', s:() => vinyl(['H', 'H', 'CH3', 'COOCH3'], false, [2, 3])}],
+  th:{name:'พอลิเมทิลเมทาคริเลต', mono:'เมทิลเมทาคริเลต', key:'มี –CH₃ และเอสเทอร์ –COOCH₃ บนคาร์บอนตัวเดียวกัน',
+    cue:'หมู่เมทิลเอสเทอร์ขนาดใหญ่ต่อกับสายโซ่ผ่านคาร์บอนของ C=O: สายโซ่–C(=O)–O–CH₃ และคาร์บอนตัวเดียวกันยังมี CH₃ อีกหนึ่งหมู่',
+    objects:['แผ่นอะคริลิก (Perspex / Plexiglas)','กระจกตู้ปลา','ไฟท้ายรถยนต์','ฉากกั้นอะคริลิก'],
+    mnem:'เมทิล “เมท” าคริเลต = “เมท” สองครั้ง → CH₃ สองหมู่: หมู่หนึ่งบนสายโซ่ อีกหมู่อยู่ปลายเอสเทอร์ · ใสเหมือนแก้ว → “กระจกอะคริลิก”',
+    confused:['เอสเทอร์กลับด้าน! PMMA: สายโซ่–C(=O)–O–CH₃ ส่วน PVAc: สายโซ่–O–C(=O)–CH₃','เรียกว่า “อะคริลิก” ทั้งคู่: PMMA = แผ่นอะคริลิก ส่วน PAN = เส้นใยอะคริลิก'], monos:['เมทิลเมทาคริเลต']}
 },
 {
   id:'pan', n:7, name:'Polyacrylonitrile', abbr:'PAN', aka:'Orlon · acrylic fibre', type:'addition', set:'Thermoplastic', code:'',
@@ -764,7 +903,12 @@ const P = [
   objects:['acrylic sweaters & blankets','faux fur','carbon-fibre precursor'],
   mnem:'Orlon is “wool-like”: picture a sweater knitted from triple-stranded C≡N yarn.',
   confused:[{id:'pmma', tip:'Also called “acrylic”, but PMMA has an ester, not a nitrile.'},{id:'nylon6', tip:'Nylon’s N is an amide –CONH– IN the backbone; PAN’s N is in a side –C≡N.'}],
-  ru:() => vinyl(['H', 'H', 'H', 'CN'], true, [3]), monos:[{name:'Acrylonitrile', f:'CH₂=CH–C≡N', s:() => vinyl(['H', 'H', 'H', 'CN'], false, [3])}]
+  ru:() => vinyl(['H', 'H', 'H', 'CN'], true, [3]), monos:[{name:'Acrylonitrile', f:'CH₂=CH–C≡N', s:() => vinyl(['H', 'H', 'H', 'CN'], false, [3])}],
+  th:{name:'พอลิแอคริโลไนไตรล์', mono:'แอคริโลไนไตรล์ (โพรพีนไนไตรล์)', key:'หมู่ไนไตรล์ –C≡N (พันธะสามกับ N)',
+    cue:'เปลี่ยน H ของ PE หนึ่งตัวเป็นหมู่ไซยาโน แอคริโล “ไนไตรล์” → มองหา N ที่ปลายพันธะสาม',
+    objects:['เสื้อไหมพรมและผ้าห่มอะคริลิก','ขนสัตว์เทียม','สารตั้งต้นของเส้นใยคาร์บอน'],
+    mnem:'ออร์ลอน “เหมือนขนสัตว์”: นึกภาพเสื้อไหมพรมที่ถักจากเส้นด้ายสามเกลียว C≡N',
+    confused:['ก็เรียกว่า “อะคริลิก” เหมือนกัน แต่ PMMA มีเอสเทอร์ ไม่ใช่ไนไตรล์','N ของไนลอนเป็นเอไมด์ –CONH– “ใน” สายหลัก ส่วน N ของ PAN อยู่ใน –C≡N ที่เป็นหมู่ข้าง'], monos:['แอคริโลไนไตรล์']}
 },
 {
   id:'pva', n:8, name:'Polyvinyl alcohol', abbr:'PVA', aka:'PVOH', type:'addition', set:'Thermoplastic', code:'',
@@ -776,7 +920,13 @@ const P = [
   mnem:'PVA = Polyvinyl ALCOHOL → OH. Alcohol mixes with water, so the laundry-pod film disappears in the wash.',
   confused:[{id:'pvac', tip:'PVAc = PVA + “c” for aCetate: –O–CO–CH₃ instead of –OH.'},{id:'pvc', tip:'PVC has –Cl, not –OH.'}],
   ru:() => vinyl(['H', 'H', 'H', 'OH'], true, [3]),
-  monos:[{name:'Vinyl alcohol', f:'CH₂=CH–OH', note:'Unstable on its own (turns into ethanal) — real PVA is made by hydrolysing PVAc.', s:() => vinyl(['H', 'H', 'H', 'OH'], false, [3])}]
+  monos:[{name:'Vinyl alcohol', f:'CH₂=CH–OH', note:'Unstable on its own (turns into ethanal) — real PVA is made by hydrolysing PVAc.', s:() => vinyl(['H', 'H', 'H', 'OH'], false, [3])}],
+  th:{name:'พอลิไวนิลแอลกอฮอล์', mono:'ไวนิลแอลกอฮอล์ (ผลิตจริงโดยไฮโดรไลซ์ PVAc)', key:'หมู่ไฮดรอกซิล –OH ที่คาร์บอนเว้นตัว',
+    cue:'มี –OH จำนวนมาก → เกิดพันธะไฮโดรเจนกับน้ำ → PVA ละลายน้ำได้ ถ้าผสมบอแรกซ์จะเชื่อมขวางกลายเป็นสไลม์',
+    objects:['ฟิล์มห่อเม็ดน้ำยาซักผ้าที่ละลายน้ำ','บรรจุภัณฑ์ละลายน้ำ','น้ำตาเทียมหยอดตา'],
+    mnem:'PVA = พอลิไวนิล “แอลกอฮอล์” → OH · แอลกอฮอล์เข้ากับน้ำได้ ฟิล์มห่อเม็ดซักผ้าจึงละลายหายไปในเครื่องซักผ้า',
+    confused:['PVAc = PVA + “c” ย่อมาจากแอซีเตต: มี –O–CO–CH₃ แทน –OH','PVC มี –Cl ไม่ใช่ –OH'],
+    monos:['ไวนิลแอลกอฮอล์'], monoNotes:['ไม่เสถียรเมื่ออยู่เดี่ยวๆ (เปลี่ยนเป็นเอทานาล) — PVA จริงผลิตโดยไฮโดรไลซ์ PVAc']}
 },
 {
   id:'pvac', n:9, name:'Polyvinyl acetate', abbr:'PVAc', aka:'white wood glue', type:'addition', set:'Thermoplastic', code:'',
@@ -787,7 +937,12 @@ const P = [
   objects:['white wood glue','chewing-gum base','emulsion paints'],
   mnem:'The extra “c” = aCetate = vinegar’s acid bolted onto PVA’s oxygen. (Most “PVA glue” in shops is really PVAc!)',
   confused:[{id:'pva', tip:'Hydrolyse PVAc and the acetate becomes –OH → PVA.'},{id:'pmma', tip:'PMMA’s ester is reversed: chain–C(=O)–O–CH₃.'}],
-  ru:() => vinyl(['H', 'H', 'H', 'OCOCH3'], true, [3]), monos:[{name:'Vinyl acetate', f:'CH₂=CH–OCOCH₃', s:() => vinyl(['H', 'H', 'H', 'OCOCH3'], false, [3])}]
+  ru:() => vinyl(['H', 'H', 'H', 'OCOCH3'], true, [3]), monos:[{name:'Vinyl acetate', f:'CH₂=CH–OCOCH₃', s:() => vinyl(['H', 'H', 'H', 'OCOCH3'], false, [3])}],
+  th:{name:'พอลิไวนิลแอซีเตต', aka:'กาวลาเท็กซ์', mono:'ไวนิลแอซีเตต (เอทีนิลเอทาโนเอต)', key:'เอสเทอร์แอซีเตต –O–C(=O)–CH₃ ต่อกับสายโซ่ผ่าน O',
+    cue:'คาร์บอนในสายหลักต่อกับ O ตามด้วย C=O แล้วจึงเป็น CH₃ — คือหมู่ของกรดแอซีติก (กรดในน้ำส้มสายชู)',
+    objects:['กาวลาเท็กซ์ (กาวขาวติดไม้)','ส่วนผสมของหมากฝรั่ง','สีน้ำอิมัลชัน'],
+    mnem:'“c” ที่เพิ่มมา = แอซีเตต = กรดในน้ำส้มสายชู ที่ติดอยู่กับออกซิเจนของ PVA (กาวที่ขายในชื่อ “กาว PVA” ส่วนใหญ่จริงๆ คือ PVAc!)',
+    confused:['ไฮโดรไลซ์ PVAc แล้วแอซีเตตจะกลายเป็น –OH → ได้ PVA','เอสเทอร์ของ PMMA กลับด้าน: สายโซ่–C(=O)–O–CH₃'], monos:['ไวนิลแอซีเตต']}
 },
 {
   id:'pet', n:10, name:'Polyethylene terephthalate', abbr:'PET', aka:'polyester · Terylene · Dacron', type:'condensation', set:'Thermoplastic', code:'1',
@@ -805,7 +960,13 @@ const P = [
   monos:[
     {name:'Ethane-1,2-diol (ethylene glycol)', f:'HO–CH₂CH₂–OH', s:() => chain(S(), [{id:'a', label:'HO', hl:true}, {id:'b', label:'CH2'}, {id:'c', label:'CH2'}, {id:'d', label:'OH', hl:true}])},
     {name:'Terephthalic acid (benzene-1,4-dicarboxylic acid)', f:'HOOC–C₆H₄–COOH', s:() => chain(S(), [{id:'a', label:'HO', hl:true}, {id:'b', label:'C', hl:true, up:CO}, {id:'r', ring:true}, {id:'c', label:'C', hl:true, up:CO}, {id:'d', label:'OH', hl:true}])}
-  ]
+  ],
+  th:{name:'พอลิเอทิลีนเทเรฟทาเลต', aka:'พอลิเอสเทอร์ · Terylene · Dacron', mono:'อีเทน-1,2-ไดออล + กรดเทเรฟทาลิก', key:'พันธะเอสเทอร์ –COO– และวงเบนซีนอยู่ “ใน” สายหลัก',
+    cue:'ไดออล + กรดไดคาร์บอกซิลิก: –OH แต่ละหมู่รวมกับ –COOH เกิดเป็นเอสเทอร์และปล่อย H₂O วงเบนซีนต่อแบบพารา (ตำแหน่ง 1,4)',
+    objects:['ขวดน้ำดื่มและน้ำอัดลม','เสื้อผ้าพอลิเอสเตอร์','เสื้อฟลีซ','ถาดใส่อาหาร'],
+    mnem:'PET = พอลิเอสเทอร์จาก Ethylene glycol + Terephthalic acid · วงเบนซีนเหมือนลูกปัดที่ร้อยอยู่ “บน” สร้อย มีตะขอเอสเทอร์ทั้งสองข้าง',
+    confused:['วงของ PS ห้อยอยู่ด้านข้าง ส่วนวงของ PET เป็นส่วนหนึ่งของสายโซ่','รูปแบบ “A + B” เหมือนกัน แต่ไนลอนเชื่อมด้วยเอไมด์ –CONH– ส่วน PET เชื่อมด้วยเอสเทอร์ –COO–'],
+    monos:['อีเทน-1,2-ไดออล (เอทิลีนไกลคอล)','กรดเทเรฟทาลิก (กรดเบนซีน-1,4-ไดคาร์บอกซิลิก)']}
 },
 {
   id:'nylon6', n:11, name:'Nylon 6', abbr:'PA 6', aka:'polycaprolactam · Perlon', type:'condensation', set:'Thermoplastic', code:'',
@@ -819,7 +980,13 @@ const P = [
   confused:[{id:'nylon66', tip:'Nylon 6,6 has TWO monomers (diamine + diacid) → two numbers.'},{id:'pan', tip:'PAN’s N is in a side –C≡N, not an amide in the backbone.'}],
   objAvoid:['nylon66'],
   ru:() => chainBrackets(chain(S(), [{id:'g1', ghost:true}, {id:'n', label:'N', hl:true, down:NH}, {id:'m', label:'(CH2)5'}, {id:'c', label:'C', hl:true, up:CO}, {id:'g2', ghost:true}]), 'g1', 'n', 'c', 'g2'),
-  monos:[{name:'Caprolactam', f:'(CH₂)₅C(=O)NH ring — each corner = CH₂', s:caprolactam}]
+  monos:[{name:'Caprolactam', f:'(CH₂)₅C(=O)NH ring — each corner = CH₂', s:caprolactam}],
+  th:{name:'ไนลอน 6', aka:'พอลิคาโพรแลกแทม · Perlon', mono:'คาโพรแลกแทม', key:'เอไมด์ –CONH– · มอนอเมอร์ชนิดเดียว มี 6 คาร์บอน',
+    cue:'วงคาโพรแลกแทม (6 C + 1 N) เปิดออกแล้วต่อกันแบบหัวต่อหาง แต่ละหน่วยซ้ำ: NH + CH₂ 5 ตัว + C=O → รวม 6 คาร์บอน',
+    objects:['ขนแปรงสีฟัน','เอ็นตกปลา','เส้นใยเสริมในยางรถยนต์'],
+    mnem:'ตัวเลข “ตัวเดียว” → มอนอเมอร์ “ชนิดเดียว” · เลข 6 = คาร์บอน 6 ตัวในวงคาโพรแลกแทม — เปิดวงแล้วต่อกันเป็นสาย',
+    confused:['ไนลอน 6,6 มีมอนอเมอร์ “สอง” ชนิด (ไดแอมีน + กรดไดคาร์บอกซิลิก) → จึงมีเลขสองตัว','N ของ PAN อยู่ใน –C≡N ที่เป็นหมู่ข้าง ไม่ใช่เอไมด์ในสายหลัก'],
+    eq:'n คาโพรแลกแทม → –[NH–(CH₂)₅–CO]ₙ– (เปิดวง ได้พอลิเอไมด์)', monos:['คาโพรแลกแทม'], monoF:['(CH₂)₅C(=O)NH แบบวง — ทุกมุม = CH₂']}
 },
 {
   id:'nylon66', n:12, name:'Nylon 6,6', abbr:'PA 6,6', aka:'polyhexamethylene adipamide', type:'condensation', set:'Thermoplastic', code:'',
@@ -837,7 +1004,13 @@ const P = [
   monos:[
     {name:'Hexane-1,6-diamine', f:'H₂N–(CH₂)₆–NH₂', s:() => chain(S(), [{id:'a', label:'H2N', hl:true}, {id:'b', label:'(CH2)6'}, {id:'c', label:'NH2', hl:true}])},
     {name:'Adipic acid (hexanedioic acid)', f:'HOOC–(CH₂)₄–COOH', s:() => chain(S(), [{id:'a', label:'HO', hl:true}, {id:'b', label:'C', hl:true, up:CO}, {id:'m', label:'(CH2)4'}, {id:'c', label:'C', hl:true, up:CO}, {id:'d', label:'OH', hl:true}])}
-  ]
+  ],
+  th:{name:'ไนลอน 6,6', mono:'เฮกเซน-1,6-ไดแอมีน + กรดแอดิพิก', key:'เอไมด์ –CONH– · มอนอเมอร์สองชนิด ชนิดละ 6 คาร์บอน',
+    cue:'ไดแอมีนกับกรดไดคาร์บอกซิลิกต่อสลับกัน –NH₂ แต่ละหมู่ + –COOH รวมกันเป็นเอไมด์และปล่อย H₂O',
+    objects:['พรม','ถุงลมนิรภัยและเข็มขัดนิรภัย','ร่มชูชีพ'],
+    mnem:'6,6 = เลขสองตัว → มอนอเมอร์สองชนิด ชนิดละ 6 คาร์บอน: เฮกเซน-1,6-ไดแอมีน + กรดเฮกเซนไดโออิก (กรดแอดิพิก) · ฝั่งกรด: CH₂ 4 ตัว + C=O 2 ตัว = 6 C',
+    confused:['ไนลอน 6 มาจากมอนอเมอร์ “ชนิดเดียว” (คาโพรแลกแทม)','PET เป็นพอลิเอสเทอร์ (–COO–) ไม่ใช่พอลิเอไมด์ (–CONH–)'],
+    monos:['เฮกเซน-1,6-ไดแอมีน','กรดแอดิพิก (กรดเฮกเซนไดโออิก)']}
 },
 {
   id:'bakelite', n:13, name:'Bakelite', abbr:'PF', aka:'phenol-formaldehyde resin', type:'condensation', set:'Thermoset', code:'',
@@ -849,8 +1022,14 @@ const P = [
   objects:['electrical plugs & switches','saucepan handles','vintage telephones','billiard balls'],
   mnem:'“Bake” it once and it’s set forever (thermoset). Phenol rings hold hands through CH₂ arms.',
   confused:[{id:'mf', tip:'Both use formaldehyde → CH₂ bridges. Bakelite: benzene + OH. Melamine: triazine ring rich in N.'},{id:'ps', tip:'PS has plain rings hanging off a linear chain — no OH, no network.'}],
-  ru:bakelite, ruNote:'Network fragment (cross-linked)',
-  monos:[{name:'Phenol', f:'C₆H₅OH', s:phenol}, {name:'Formaldehyde (methanal)', f:'HCHO', s:formaldehyde}]
+  ru:bakelite, network:true,
+  monos:[{name:'Phenol', f:'C₆H₅OH', s:phenol}, {name:'Formaldehyde (methanal)', f:'HCHO', s:formaldehyde}],
+  th:{name:'เบกาไลต์', aka:'เรซินฟีนอล-ฟอร์มาลดีไฮด์', mono:'ฟีนอล + ฟอร์มาลดีไฮด์ (เมทานาล)', key:'วงฟีนอล (–OH) เชื่อมกันด้วยสะพาน –CH₂–',
+    cue:'ฟอร์มาลดีไฮด์กลายเป็นสะพาน CH₂ เชื่อมวงฟีนอลที่ตำแหน่งออร์โทและพารา (2, 4, 6) → โครงข่ายสามมิติที่แข็งแรง และปล่อย H₂O',
+    objects:['ปลั๊กและสวิตช์ไฟ','ด้ามจับหม้อ','โทรศัพท์รุ่นเก่า','ลูกบิลเลียด'],
+    mnem:'“เบก (bake)” ครั้งเดียวแล้วแข็งตลอดไป (เทอร์โมเซต) · วงฟีนอลจับมือกันด้วยแขน CH₂',
+    confused:['ใช้ฟอร์มาลดีไฮด์ → สะพาน CH₂ เหมือนกัน · เบกาไลต์: วงเบนซีน + OH · เมลามีน: วงไตรอะซีนที่มี N มาก','PS มีวงเปล่าๆ ห้อยจากสายโซ่ตรง — ไม่มี OH และไม่เป็นโครงข่าย'],
+    ruF:'โครงข่าย: วงฟีนอลเชื่อมกันด้วยสะพาน –CH₂–', eq:'C₆H₅OH + HCHO → โครงข่ายเชื่อมขวาง + H₂O', monos:['ฟีนอล','ฟอร์มาลดีไฮด์ (เมทานาล)']}
 },
 {
   id:'mf', n:14, name:'Melamine-formaldehyde', abbr:'MF', aka:'melamine resin · Formica', type:'condensation', set:'Thermoset', code:'',
@@ -862,39 +1041,24 @@ const P = [
   objects:['melamine plates & bowls','laminate worktops','whiteboard surfaces','“magic eraser” foam'],
   mnem:'MelAMINE = lots of AMINEs: a nitrogen-rich ring with three NH arms reaching out like a fidget spinner.',
   confused:[{id:'bakelite', tip:'Bakelite uses phenol (benzene ring + OH) instead of an N-rich triazine ring.'},{id:'nylon66', tip:'Nylon also has N–H, but in linear amide links — no ring, no network.'}],
-  ru:mfNetwork, ruNote:'Network fragment (cross-linked)',
-  monos:[{name:'Melamine', f:'C₃N₃(NH₂)₃', s:melamine}, {name:'Formaldehyde (methanal)', f:'HCHO', s:formaldehyde}]
+  ru:mfNetwork, network:true,
+  monos:[{name:'Melamine', f:'C₃N₃(NH₂)₃', s:melamine}, {name:'Formaldehyde (methanal)', f:'HCHO', s:formaldehyde}],
+  th:{name:'เมลามีน-ฟอร์มาลดีไฮด์', aka:'เมลามีนเรซิน · โฟเมก้า', mono:'เมลามีน + ฟอร์มาลดีไฮด์ (เมทานาล)', key:'วงไตรอะซีน (C₃N₃) + สะพาน –NH–CH₂–',
+    cue:'เมลามีน = วงหกเหลี่ยมที่มี C กับ N สลับกัน และมีแขน –NH₂ สามแขน ฟอร์มาลดีไฮด์เชื่อม NH เข้าด้วยกันด้วย CH₂ → โครงข่ายเทอร์โมเซต',
+    objects:['จานชามเมลามีน','ท็อปโต๊ะลามิเนต (โฟเมก้า)','ผิวไวต์บอร์ด','ฟองน้ำมหัศจรรย์ (เมลามีนโฟม)'],
+    mnem:'เมล “อามีน” = มี “เอมีน” เยอะ: วงที่มีไนโตรเจนมาก แขน NH สามแขนยื่นออกไปเหมือนไฟเจ็ตสปินเนอร์',
+    confused:['เบกาไลต์ใช้ฟีนอล (วงเบนซีน + OH) แทนวงไตรอะซีนที่มี N มาก','ไนลอนก็มี N–H แต่อยู่ในพันธะเอไมด์ของสายตรง — ไม่มีวง ไม่เป็นโครงข่าย'],
+    ruF:'โครงข่าย: วงไตรอะซีนเชื่อมกันด้วยสะพาน –NH–CH₂–', eq:'C₃H₆N₆ + HCHO → โครงข่ายเชื่อมขวาง + H₂O', monos:['เมลามีน','ฟอร์มาลดีไฮด์ (เมทานาล)']}
 }
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
-
-const FILTERS = [
-  ['all', 'All 14'], ['addition', 'Addition'], ['condensation', 'Condensation'], ['hydrocarbon', 'C & H only'],
-  ['halogen', 'Halogen (Cl, F)'], ['oxygen', 'Oxygen groups'], ['nitrogen', 'Nitrogen groups'], ['ring', 'Has a ring'], ['thermoset', 'Thermoset']
-];
-
-/* ---------- SVG caches ---------- */
-const cache = {};
-const ruSVG = p => cache[p.id + ':ru'] || (cache[p.id + ':ru'] = render(p.ru(), `${p.name} repeating unit: ${p.ruF}`));
-const monoSVG = (p, i) => cache[p.id + ':m' + i] || (cache[p.id + ':m' + i] = render(p.monos[i].s(), `${p.monos[i].name}: ${p.monos[i].f}`));
-
-function structInner(p, view){
-  if (view === 'ru'){
-    return `<figure class="fig">${ruSVG(p)}${p.ruNote ? `<figcaption>${p.ruNote}</figcaption>` : ''}</figure>`;
-  }
-  return p.monos.map((m, i) => `${i ? '<span class="plus" aria-hidden="true">+</span>' : ''}<figure class="fig">${monoSVG(p, i)}<figcaption><b>${m.name}</b><br>${m.f}${m.note ? `<span class="note">⚠ ${m.note}</span>` : ''}</figcaption></figure>`).join('');
-}
-function structBox(p, view = 'ru', zoomable = true){
-  return `<div class="sx" data-pid="${p.id}" data-view="${view}"><div class="sx-scroll"><div class="sx-row">${structInner(p, view)}</div></div>` +
-    (zoomable ? `<button class="zoom-btn" type="button" data-zoom aria-label="Enlarge structure"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>` : '') +
-    `<span class="swipe-hint">← swipe to see all →</span></div>`;
-}
+const FILTER_KEYS = ['all', 'addition', 'condensation', 'hydrocarbon', 'halogen', 'oxygen', 'nitrogen', 'ring', 'thermoset'];
 
 /* =========================================================
-   3. Storage
+   4. Storage
    ========================================================= */
 const KEY = 'polymer14:v1';
-function defaults(){ return {status:{}, quiz:{answered:0, correct:0, best:null, runs:0, per:{}}, recall:{mode:'s2n', deck:'all'}, theme:'system', quizCfg:null}; }
+function defaults(){ return {status:{}, quiz:{answered:0, correct:0, best:null, runs:0, per:{}}, recall:{mode:'s2n', deck:'all'}, theme:'system', lang:'th', quizCfg:null}; }
 function load(){
   const d = defaults();
   try {
@@ -906,20 +1070,54 @@ function load(){
   return d;
 }
 let store = load();
+if (!I18N[store.lang]) store.lang = 'th';
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
-const ST_LABEL = {mastered:'Mastered', reviewing:'Reviewing', forgot:'Forgot'};
-const stChip = id => { const s = store.status[id]; return `<span class="st ${s || ''}">${s ? ST_LABEL[s] : 'New'}</span>`; };
+/* ---------- language helpers ---------- */
+const isTh = () => store.lang === 'th';
+const T = (k, ...a) => { const v = I18N[store.lang][k] ?? I18N.en[k]; return typeof v === 'function' ? v(...a) : v; };
+const tx = (p, f) => (isTh() && p.th && p.th[f] != null) ? p.th[f] : p[f];
+const nm = p => isTh() ? p.th.name : p.name;                          // display name
+const short = p => p.abbr === p.name ? nm(p) : p.abbr;                 // short label for chips
+const tipOf = (p, i) => isTh() ? p.th.confused[i] : p.confused[i].tip;
+const monoName = (p, i) => isTh() && p.th.monos ? p.th.monos[i] : p.monos[i].name;
+const monoF = (p, i) => isTh() && p.th.monoF ? p.th.monoF[i] : p.monos[i].f;
+const monoNote = (p, i) => isTh() ? (p.th.monoNotes && p.th.monoNotes[i]) : p.monos[i].note;
+const ruF = p => tx(p, 'ruF');
+const typeLbl = p => T('type')[p.type];
+
+/* ---------- SVG caches ---------- */
+const cache = {};
+const ruSVG = p => cache[p.id + ':ru'] || (cache[p.id + ':ru'] = render(p.ru(), `${p.name} — ${p.ruF}`));
+const monoSVG = (p, i) => cache[p.id + ':m' + i] || (cache[p.id + ':m' + i] = render(p.monos[i].s(), `${p.monos[i].name}: ${p.monos[i].f}`));
+
+function structInner(p, view){
+  if (view === 'ru'){
+    return `<figure class="fig">${ruSVG(p)}${p.network ? `<figcaption>${T('network')}</figcaption>` : ''}</figure>`;
+  }
+  return p.monos.map((m, i) => {
+    const note = monoNote(p, i);
+    return `${i ? '<span class="plus" aria-hidden="true">+</span>' : ''}<figure class="fig">${monoSVG(p, i)}<figcaption><b>${monoName(p, i)}</b><br>${monoF(p, i)}${note ? `<span class="note">⚠ ${note}</span>` : ''}</figcaption></figure>`;
+  }).join('');
+}
+function structBox(p, view = 'ru', zoomable = true){
+  return `<div class="sx" data-pid="${p.id}" data-view="${view}"><div class="sx-scroll"><div class="sx-row">${structInner(p, view)}</div></div>` +
+    (zoomable ? `<button class="zoom-btn" type="button" data-zoom aria-label="${T('zoomAria')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>` : '') +
+    `<span class="swipe-hint">${T('swipe')}</span></div>`;
+}
+
+const ST = ['mastered', 'reviewing', 'forgot'];
+const stChip = id => { const s = store.status[id]; return `<span class="st ${s || ''}">${T('st')[s || 'new']}</span>`; };
 
 /* =========================================================
-   4. Helpers
+   5. Helpers
    ========================================================= */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const pick = a => a[Math.floor(Math.random() * a.length)];
 const cap = s => s[0].toUpperCase() + s.slice(1);
 function toast(msg){
+  $$('.toast').forEach(t => t.remove());
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
   document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
 }
@@ -929,40 +1127,54 @@ function checkOverflow(root = document){
 let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => checkOverflow(), 120); });
 
 /* =========================================================
-   5. Study deck
+   6. Study deck
    ========================================================= */
 function memoryHTML(p, compact = false){
-  return `<section class="mem" aria-label="Memory trick">
-    <h3 class="mem-h">🧠 Memory trick</h3>
-    <div class="cue c-key"><span class="cue-ic">⌬</span><div><b>Key functional group</b><p class="k">${p.key}</p><p class="sub">${p.cue}</p></div></div>
-    ${compact ? '' : `<div class="cue"><span class="cue-ic">🏠</span><div><b>Everyday objects</b><p>${p.objects.join(' · ')}</p></div></div>`}
-    <div class="cue"><span class="cue-ic">💡</span><div><b>Mnemonic</b><p>${p.mnem}</p></div></div>
+  const objs = tx(p, 'objects');
+  return `<section class="mem" aria-label="${T('memTitle')}">
+    <h3 class="mem-h">🧠 ${T('memTitle')}</h3>
+    <div class="cue c-key"><span class="cue-ic">⌬</span><div><b>${T('memKey')}</b><p class="k">${tx(p, 'key')}</p><p class="sub">${tx(p, 'cue')}</p></div></div>
+    ${compact ? '' : `<div class="cue"><span class="cue-ic">🏠</span><div><b>${T('memObj')}</b><p>${objs.join(' · ')}</p></div></div>`}
+    <div class="cue"><span class="cue-ic">💡</span><div><b>${T('memMn')}</b><p>${tx(p, 'mnem')}</p></div></div>
     ${!compact && p.extra === 'ldpe' ? peSchematic() : ''}
-    ${compact ? '' : `<div class="cue c-warn"><span class="cue-ic">⚠️</span><div><b>Commonly confused with</b><ul>${p.confused.map(c => `<li><button class="jump" type="button" data-jump="${c.id}">${byId[c.id].abbr === byId[c.id].name ? byId[c.id].name : byId[c.id].abbr}</button>${c.tip}</li>`).join('')}</ul></div></div>`}
+    ${compact ? '' : `<div class="cue c-warn"><span class="cue-ic">⚠️</span><div><b>${T('memWarn')}</b><ul>${p.confused.map((c, i) => `<li><button class="jump" type="button" data-jump="${c.id}">${short(byId[c.id])}</button>${tipOf(p, i)}</li>`).join('')}</ul></div></div>`}
   </section>`;
+}
+function subLine(p){
+  const aka = tx(p, 'aka');
+  if (isTh()) return `<b>${p.abbr}</b> · <span class="en">${p.name}</span>${aka ? ` · ${aka}` : ''}`;
+  return `${p.abbr === p.name ? '' : `<b>${p.abbr}</b> · `}${aka}`;
+}
+function eqHTML(p, view){
+  if (view === 'ru') return ruF(p);
+  const note = p.type === 'addition' ? T('eqAdd') : p.id === 'nylon6' ? T('eqNylon6') : T('eqCond');
+  return `${tx(p, 'eq')}<small>${note}</small>`;
 }
 function cardHTML(p){
   const multi = p.monos.length > 1;
   return `<article class="card" id="card-${p.id}" data-id="${p.id}">
     <header class="card-h">
       <span class="num">${p.n}</span>
-      <div class="ttl"><h2>${p.name}</h2><p>${p.abbr === p.name ? '' : `<b>${p.abbr}</b> · `}${p.aka}</p></div>
+      <div class="ttl"><h2>${nm(p)}</h2><p>${subLine(p)}</p></div>
       <span data-stslot>${stChip(p.id)}</span>
     </header>
-    <div class="badges"><span class="badge ${p.type}">${cap(p.type)}</span><span class="badge">${p.set}</span>${p.code ? `<span class="badge">♻ Code ${p.code}</span>` : ''}</div>
-    <div class="seg" role="group" aria-label="Structure view">
-      <button type="button" data-setview="ru" aria-pressed="true">Repeating unit</button>
-      <button type="button" data-setview="mono" aria-pressed="false">Monomer${multi ? 's' : ''}</button>
+    <div class="badges"><span class="badge ${p.type}">${typeLbl(p)}</span><span class="badge">${T('set')[p.set]}</span>${p.code ? `<span class="badge">${T('code', p.code)}</span>` : ''}</div>
+    <div class="seg" role="group" aria-label="${T('viewAria')}">
+      <button type="button" data-setview="ru" aria-pressed="true">${T('ru')}</button>
+      <button type="button" data-setview="mono" aria-pressed="false">${T('mono', multi)}</button>
     </div>
     ${structBox(p, 'ru')}
-    <p class="eq" data-eq>${p.ruF}</p>
+    <p class="eq" data-eq>${ruF(p)}</p>
     ${memoryHTML(p)}
   </article>`;
 }
 const study = {q:'', f:'all'};
-function initStudy(){
+function renderStudyCards(){
   $('#grid').innerHTML = P.map(cardHTML).join('');
-  $('#chips').innerHTML = FILTERS.map(([k, l]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === 'all'}">${l}</button>`).join('');
+  $('#chips').innerHTML = FILTER_KEYS.map(k => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === study.f}">${T('filters')[k]}</button>`).join('');
+  applyFilter();
+}
+function initStudy(){
   $('#q').addEventListener('input', e => { study.q = e.target.value; $('#qClear').hidden = !study.q; applyFilter(); });
   $('#qClear').addEventListener('click', () => { $('#q').value = ''; study.q = ''; $('#qClear').hidden = true; applyFilter(); $('#q').focus(); });
   $('#chips').addEventListener('click', e => {
@@ -971,18 +1183,19 @@ function initStudy(){
     $$('#chips .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
     applyFilter();
   });
-  applyFilter();
+  renderStudyCards();
 }
 function norm(t){ return t.toLowerCase().replace(/[\s\-–,()·]/g, ''); }
 function applyFilter(){
   const q = norm(study.q); let n = 0;
   P.forEach(p => {
-    const hay = norm([p.name, p.abbr, p.aka, p.mono, p.key, ...p.objects].join(' '));
+    const th = p.th || {};
+    const hay = norm([p.name, p.abbr, p.aka, p.mono, p.key, ...p.objects, th.name, th.aka || '', th.mono, th.key, ...(th.objects || [])].join(' '));
     const ok = (study.f === 'all' || p.tags.includes(study.f)) && (!q || hay.includes(q));
     $('#card-' + p.id).hidden = !ok; if (ok) n++;
   });
   $('#empty').hidden = n > 0;
-  $('#count').textContent = `${n} of 14 polymers`;
+  $('#count').textContent = T('count', n);
   checkOverflow($('#grid'));
 }
 function setCardView(card, view){
@@ -991,7 +1204,7 @@ function setCardView(card, view){
   const sx = $('.sx', card);
   sx.dataset.view = view;
   $('.sx-row', sx).innerHTML = structInner(p, view);
-  $('[data-eq]', card).innerHTML = view === 'ru' ? p.ruF : `${p.eq}<small>${p.type === 'addition' ? 'Addition: the C=C opens up and units join — nothing is lost.' : p.id === 'nylon6' ? 'Ring-opening polyamide (also made by condensing 6-aminohexanoic acid, losing H₂O).' : 'Condensation: each new link releases a small molecule (H₂O).'}</small>`;
+  $('[data-eq]', card).innerHTML = eqHTML(p, view);
   checkOverflow(card);
 }
 function refreshStatusChips(){
@@ -1009,12 +1222,12 @@ function jumpTo(id){
 }
 
 /* =========================================================
-   6. Zoom dialog
+   7. Zoom dialog
    ========================================================= */
 const zoomDlg = $('#zoom'), zoomBody = $('#zoomBody'), zoomRange = $('#zoomRange');
 function openZoom(sx){
   const p = byId[sx.dataset.pid], view = sx.dataset.view;
-  $('#zoomTitle').textContent = `${p.name} — ${view === 'ru' ? 'repeating unit' : 'monomer' + (p.monos.length > 1 ? 's' : '')}`;
+  $('#zoomTitle').textContent = T('zoomTitle', nm(p), view === 'ru', p.monos.length > 1);
   zoomBody.innerHTML = `<div class="sx-row">${structInner(p, view)}</div>`;
   const widths = $$('.chem', zoomBody).map(s => parseFloat(s.getAttribute('width')));
   const fit = (Math.min(window.innerWidth, 1000) - 50) / Math.max(...widths);
@@ -1032,7 +1245,7 @@ zoomDlg.addEventListener('click', e => {
 });
 
 /* =========================================================
-   7. Active recall
+   8. Active recall
    ========================================================= */
 const R = {queue:[], i:0, revealed:false, hint:false, tally:{mastered:0, reviewing:0, forgot:0}, built:false};
 function buildQueue(){
@@ -1045,25 +1258,26 @@ function meterHTML(){
   const c = {mastered:0, reviewing:0, forgot:0};
   P.forEach(p => { const s = store.status[p.id]; if (s) c[s]++; });
   const pct = v => (v / P.length * 100).toFixed(2) + '%';
-  return `<div class="meter" role="img" aria-label="${c.mastered} mastered, ${c.reviewing} reviewing, ${c.forgot} forgot of 14"><i class="m" style="width:${pct(c.mastered)}"></i><i class="r" style="width:${pct(c.reviewing)}"></i><i class="f" style="width:${pct(c.forgot)}"></i></div>
-    <div class="meter-legend"><span class="m">${c.mastered} mastered</span><span class="r">${c.reviewing} reviewing</span><span class="f">${c.forgot} forgot</span><span>${14 - c.mastered - c.reviewing - c.forgot} new</span></div>`;
+  const lg = T('legend', c.mastered, c.reviewing, c.forgot, 14 - c.mastered - c.reviewing - c.forgot);
+  return `<div class="meter" role="img" aria-label="${lg.join(', ')}"><i class="m" style="width:${pct(c.mastered)}"></i><i class="r" style="width:${pct(c.reviewing)}"></i><i class="f" style="width:${pct(c.forgot)}"></i></div>
+    <div class="meter-legend"><span class="m">${lg[0]}</span><span class="r">${lg[1]}</span><span class="f">${lg[2]}</span><span>${lg[3]}</span></div>`;
 }
 function renderRecall(){
   if (!R.built) buildQueue();
-  const v = $('#view-recall'), mode = store.recall.mode;
+  const v = $('#view-recall'), mode = store.recall.mode, dk = store.recall.deck;
   v.innerHTML = `<div class="recall-wrap">
-    <div class="view-head"><h1>Active recall</h1><p>Picture the answer in your head first, then reveal and rate yourself honestly.</p></div>
+    <div class="view-head"><h1>${T('recallTitle')}</h1><p>${T('recallDesc')}</p></div>
     <div class="panel opts-row">
-      <div><span class="lbl-sm">Prompt</span>
-        <div class="seg" role="group" aria-label="Recall direction">
-          <button type="button" data-rmode="s2n" aria-pressed="${mode === 's2n'}">Structure → Name</button>
-          <button type="button" data-rmode="n2s" aria-pressed="${mode === 'n2s'}">Name → Structure</button>
+      <div><span class="lbl-sm">${T('prompt')}</span>
+        <div class="seg" role="group" aria-label="${T('recallDirAria')}">
+          <button type="button" data-rmode="s2n" aria-pressed="${mode === 's2n'}">${T('s2n')}</button>
+          <button type="button" data-rmode="n2s" aria-pressed="${mode === 'n2s'}">${T('n2s')}</button>
         </div></div>
-      <div><span class="lbl-sm">Deck</span>
-        <div class="seg3" role="group" aria-label="Which cards">
-          <button type="button" data-rdeck="all" aria-pressed="${store.recall.deck === 'all'}">All 14</button>
-          <button type="button" data-rdeck="due" aria-pressed="${store.recall.deck === 'due'}">Not mastered</button>
-          <button type="button" data-rdeck="forgot" aria-pressed="${store.recall.deck === 'forgot'}">Forgot only</button>
+      <div><span class="lbl-sm">${T('deck')}</span>
+        <div class="seg3" role="group" aria-label="${T('deckAria')}">
+          <button type="button" data-rdeck="all" aria-pressed="${dk === 'all'}">${T('deckAll')}</button>
+          <button type="button" data-rdeck="due" aria-pressed="${dk === 'due'}">${T('deckDue')}</button>
+          <button type="button" data-rdeck="forgot" aria-pressed="${dk === 'forgot'}">${T('deckForgot')}</button>
         </div></div>
       <div>${meterHTML()}</div>
     </div>
@@ -1074,39 +1288,38 @@ function renderRecall(){
 function renderRecallCard(){
   const st = $('#rcStage'); if (!st) return;
   if (!R.queue.length){
-    st.innerHTML = `<div class="rc-card" style="text-align:center"><h2>Nothing in this deck 🎉</h2><p class="score-sub">No cards match this deck. Choose “All 14” to keep practising.</p></div>`;
+    st.innerHTML = `<div class="rc-card" style="text-align:center"><h2>${T('emptyDeck')}</h2><p class="score-sub">${T('emptyDeckD')}</p></div>`;
     return;
   }
   if (R.i >= R.queue.length){
-    const t = R.tally;
     st.innerHTML = `<div class="rc-card" style="text-align:center">
-      <h2>Round complete!</h2>
-      <p class="score-sub">${t.mastered} mastered · ${t.reviewing} reviewing · ${t.forgot} forgot</p>
-      <button class="btn primary block" type="button" data-rrestart>Start a new round</button>
+      <h2>${T('roundDone')}</h2>
+      <p class="score-sub">${T('roundSum', R.tally)}</p>
+      <button class="btn primary block" type="button" data-rrestart>${T('newRound')}</button>
     </div>`;
     return;
   }
   const p = byId[R.queue[R.i]], mode = store.recall.mode;
-  const head = `<div class="rc-meta"><span>Card ${R.i + 1} / ${R.queue.length}</span>${stChip(p.id)}</div>`;
+  const head = `<div class="rc-meta"><span>${T('card', R.i + 1, R.queue.length)}</span>${stChip(p.id)}</div>`;
   let prompt, answer;
   if (mode === 's2n'){
-    prompt = `<p class="rc-q">Which polymer has this repeating unit?</p>${structBox(p, 'ru')}
-      ${R.hint ? `<div><p class="rc-q">Hint — monomer${p.monos.length > 1 ? 's' : ''}:</p>${structBox(p, 'mono')}</div>` : (!R.revealed ? `<button class="hint-btn" type="button" data-rhint>Need a hint? Show monomer</button>` : '')}`;
-    answer = `<div class="answer-name"><h2>${p.name}</h2><p>${p.abbr} · ${p.aka}</p></div>${memoryHTML(p, true)}`;
+    prompt = `<p class="rc-q">${T('whichRU')}</p>${structBox(p, 'ru')}
+      ${R.hint ? `<div><p class="rc-q">${T('hintLbl')}</p>${structBox(p, 'mono')}</div>` : (!R.revealed ? `<button class="hint-btn" type="button" data-rhint>${T('hintBtn')}</button>` : '')}`;
+    answer = `<div class="answer-name"><h2>${nm(p)}</h2><p>${subLine(p)}</p></div>${memoryHTML(p, true)}`;
   } else {
-    prompt = `<div class="rc-name"><p class="rc-q">Recall the repeating unit and its key group:</p><h2>${p.name}</h2><p>${p.abbr} · ${cap(p.type)} polymer</p></div>`;
-    answer = `${structBox(p, 'ru')}<p class="eq">${p.ruF}</p>${structBox(p, 'mono')}${memoryHTML(p, true)}`;
+    prompt = `<div class="rc-name"><p class="rc-q">${T('n2sQ')}</p><h2>${nm(p)}</h2><p>${p.abbr} · ${T('typeLong')[p.type]}</p></div>`;
+    answer = `${structBox(p, 'ru')}<p class="eq">${ruF(p)}</p>${structBox(p, 'mono')}${memoryHTML(p, true)}`;
   }
   st.innerHTML = `<div class="rc-card">${head}${prompt}
     ${R.revealed ? `<div class="answer">${answer}</div>
-      <div><span class="lbl-sm" style="text-align:center">How well did you know it?</span>
-      <div class="rate" role="group" aria-label="Rate your recall">
-        <button class="f" type="button" data-rate="forgot">Forgot<small>see again soon</small></button>
-        <button class="r" type="button" data-rate="reviewing">Reviewing<small>almost there</small></button>
-        <button class="m" type="button" data-rate="mastered">Mastered<small>knew it cold</small></button>
+      <div><span class="lbl-sm" style="text-align:center">${T('rateQ')}</span>
+      <div class="rate" role="group" aria-label="${T('rateAria')}">
+        <button class="f" type="button" data-rate="forgot">${T('rateF')}<small>${T('rateFs')}</small></button>
+        <button class="r" type="button" data-rate="reviewing">${T('rateR')}<small>${T('rateRs')}</small></button>
+        <button class="m" type="button" data-rate="mastered">${T('rateM')}<small>${T('rateMs')}</small></button>
       </div></div>
-      <p class="kbd-hint">Keys: 1 Forgot · 2 Reviewing · 3 Mastered</p>`
-    : `<button class="reveal" type="button" data-reveal>Tap to reveal<small>${mode === 's2n' ? 'name + memory trick' : 'structure + monomers + memory trick'}</small></button><p class="kbd-hint">Press Space to reveal</p>`}
+      <p class="kbd-hint">${T('kbdRate')}</p>`
+    : `<button class="reveal" type="button" data-reveal>${T('reveal')}<small>${mode === 's2n' ? T('revealS2N') : T('revealN2S')}</small></button><p class="kbd-hint">${T('kbdReveal')}</p>`}
   </div>`;
   checkOverflow(st);
 }
@@ -1118,35 +1331,39 @@ function rate(s){
 }
 
 /* =========================================================
-   8. Quiz
+   9. Quiz (questions store ids only, text is rendered in the current language)
    ========================================================= */
-const QTYPES = {
-  struct:  {t:'Structure → Name', d:'Identify the polymer from its repeating unit diagram'},
-  mono:    {t:'Monomer → Polymer', d:'Which polymer do these starting monomers make?'},
-  group:   {t:'Name → Key group', d:'Pick the defining functional group'},
-  mononame:{t:'Name → Monomer', d:'Choose the correct starting monomer(s)'},
-  object:  {t:'Everyday object → Polymer', d:'Which plastic is it made of?'},
-  type:    {t:'Addition or Condensation?', d:'Classify how the polymer forms'}
-};
+const QTYPES = ['struct', 'mono', 'group', 'mononame', 'object', 'type'];
 const Q = {phase:'setup', types:new Set(['struct', 'mono', 'group', 'mononame']), len:10, list:[], i:0, score:0, answered:null, missed:[]};
-if (store.quizCfg){ try { Q.types = new Set(store.quizCfg.types.filter(t => QTYPES[t])); Q.len = store.quizCfg.len || 10; if (!Q.types.size) Q.types.add('struct'); } catch (e) {} }
-const polyOpt = x => x.abbr === x.name ? `${x.name}` : `${x.name}<small>${x.abbr}</small>`;
+if (store.quizCfg){ try { Q.types = new Set(store.quizCfg.types.filter(t => QTYPES.includes(t))); Q.len = store.quizCfg.len || 10; if (!Q.types.size) Q.types.add('struct'); } catch (e) {} }
+const polyOpt = x => isTh() ? `${nm(x)}<small>${x.abbr} · <span class="en">${x.name}</span></small>` : (x.abbr === x.name ? x.name : `${x.name}<small>${x.abbr}</small>`);
 function distractors(p, n, avoid = []){
   const conf = shuffle(p.confused.map(c => byId[c.id]).filter(x => !avoid.includes(x.id)));
   const rest = shuffle(P.filter(x => x !== p && !conf.includes(x) && !avoid.includes(x.id)));
   return [...conf.slice(0, 2), ...rest].slice(0, n);
 }
 function makeQ(p, type){
-  const ans = {type, p, ans:p.id};
-  const polys = avoid => shuffle([p, ...distractors(p, 3, avoid)]);
-  switch (type){
-    case 'struct': return {...ans, prompt:`<p class="q-text">Which polymer has this repeating unit?</p>${structBox(p, 'ru')}`, opts:polys().map(x => ({id:x.id, html:polyOpt(x)}))};
-    case 'mono': return {...ans, prompt:`<p class="q-text">Which polymer is made from ${p.monos.length > 1 ? 'these monomers' : 'this monomer'}?</p>${structBox(p, 'mono')}`, opts:polys().map(x => ({id:x.id, html:polyOpt(x)}))};
-    case 'group': return {...ans, prompt:`<p class="q-text">What is the key structural feature of <br><b>${p.name}</b> (${p.abbr})?</p>`, opts:polys().map(x => ({id:x.id, html:x.key}))};
-    case 'mononame': return {...ans, prompt:`<p class="q-text">Which monomer(s) make <br><b>${p.name}</b> (${p.abbr})?</p>`, opts:polys().map(x => ({id:x.id, html:x.mono}))};
-    case 'object': return {...ans, prompt:`<p class="q-text">Which polymer is used to make <br><b>${pick(p.objects)}</b>?</p>`, opts:polys(p.objAvoid || []).map(x => ({id:x.id, html:polyOpt(x)}))};
-    case 'type': return {...ans, ans:p.type, prompt:`<p class="q-text">Is <b>${p.name}</b> (${p.abbr}) an addition or a condensation polymer?</p>`, opts:[{id:'addition', html:'Addition<small>C=C opens, nothing lost</small>'}, {id:'condensation', html:'Condensation<small>small molecule (H₂O) released</small>'}]};
+  if (type === 'type') return {type, pid:p.id, ans:p.type, opts:['addition', 'condensation']};
+  const avoid = type === 'object' ? (p.objAvoid || []) : [];
+  return {type, pid:p.id, ans:p.id, opts:shuffle([p, ...distractors(p, 3, avoid)]).map(x => x.id), obj:Math.floor(Math.random() * p.objects.length)};
+}
+function qPrompt(q){
+  const p = byId[q.pid];
+  switch (q.type){
+    case 'struct': return `<p class="q-text">${T('qStruct')}</p>${structBox(p, 'ru')}`;
+    case 'mono': return `<p class="q-text">${T('qMono', p.monos.length > 1)}</p>${structBox(p, 'mono')}`;
+    case 'group': return `<p class="q-text">${T('qGroup', nm(p), p.abbr)}</p>`;
+    case 'mononame': return `<p class="q-text">${T('qMonoName', nm(p), p.abbr)}</p>`;
+    case 'object': return `<p class="q-text">${T('qObject', tx(p, 'objects')[q.obj])}</p>`;
+    case 'type': return `<p class="q-text">${T('qType', nm(p), p.abbr)}</p>`;
   }
+}
+function qOpt(q, id){
+  if (q.type === 'type') return id === 'addition' ? `${T('optAdd')}<small>${T('optAddS')}</small>` : `${T('optCond')}<small>${T('optCondS')}</small>`;
+  const x = byId[id];
+  if (q.type === 'group') return tx(x, 'key');
+  if (q.type === 'mononame') return tx(x, 'mono');
+  return polyOpt(x);
 }
 function startQuiz(){
   const types = [...Q.types]; const list = [];
@@ -1162,17 +1379,17 @@ function startQuiz(){
 function renderQuiz(){
   const v = $('#view-quiz');
   if (Q.phase === 'setup'){
-    const qs = store.quiz;
+    const qs = store.quiz, qt = T('qt');
     v.innerHTML = `<div class="quiz-wrap">
-      <div class="view-head"><h1>Quick quiz</h1><p>Multiple choice with an instant explanation after every answer.</p></div>
+      <div class="view-head"><h1>${T('quizTitle')}</h1><p>${T('quizDesc')}</p></div>
       <div class="panel opts-row">
-        <span class="lbl-sm">Question types</span>
-        <div class="tgl-list">${Object.entries(QTYPES).map(([k, o]) => `<button class="tgl" type="button" data-qtype="${k}" aria-pressed="${Q.types.has(k)}"><span class="box">✓</span><span><span class="t">${o.t}</span><span class="d">${o.d}</span></span></button>`).join('')}</div>
-        <span class="lbl-sm" style="margin-top:6px">Number of questions</span>
-        <div class="seg3" role="group" aria-label="Quiz length">${[10, 14, 20].map(n => `<button type="button" data-qlen="${n}" aria-pressed="${Q.len === n}">${n}</button>`).join('')}</div>
-        <button class="btn primary block" type="button" data-qstart ${Q.types.size ? '' : 'disabled'} style="margin-top:6px">Start quiz</button>
+        <span class="lbl-sm">${T('qTypes')}</span>
+        <div class="tgl-list">${QTYPES.map(k => `<button class="tgl" type="button" data-qtype="${k}" aria-pressed="${Q.types.has(k)}"><span class="box">✓</span><span><span class="t">${qt[k][0]}</span><span class="d">${qt[k][1]}</span></span></button>`).join('')}</div>
+        <span class="lbl-sm" style="margin-top:6px">${T('qLen')}</span>
+        <div class="seg3" role="group" aria-label="${T('qLenAria')}">${[10, 14, 20].map(n => `<button type="button" data-qlen="${n}" aria-pressed="${Q.len === n}">${n}</button>`).join('')}</div>
+        <button class="btn primary block" type="button" data-qstart ${Q.types.size ? '' : 'disabled'} style="margin-top:6px">${T('qStart')}</button>
       </div>
-      ${qs.runs ? `<p class="score-sub">Best score: <b>${qs.best}%</b> · ${qs.runs} quiz${qs.runs > 1 ? 'zes' : ''} taken · lifetime accuracy ${Math.round(qs.correct / Math.max(1, qs.answered) * 100)}%</p>` : ''}
+      ${qs.runs ? `<p class="score-sub">${T('qStats', qs.best, qs.runs, Math.round(qs.correct / Math.max(1, qs.answered) * 100))}</p>` : ''}
     </div>`;
     return;
   }
@@ -1180,57 +1397,57 @@ function renderQuiz(){
     const pct = Math.round(Q.score / Q.list.length * 100);
     const missed = [...new Set(Q.missed)];
     v.innerHTML = `<div class="quiz-wrap"><div class="panel opts-row" style="text-align:center">
-      <p class="lbl-sm">Your score</p>
+      <p class="lbl-sm">${T('yourScore')}</p>
       <p class="score-big">${pct}%</p>
-      <p class="score-sub">${Q.score} / ${Q.list.length} correct${store.quiz.best === pct ? ' · 🏆 personal best!' : ` · best ${store.quiz.best}%`}</p>
-      ${missed.length ? `<p class="lbl-sm" style="margin-top:8px">Review these</p><div class="missed-list">${missed.map(id => `<button class="jump" type="button" data-jump="${id}">${byId[id].abbr === byId[id].name ? byId[id].name : byId[id].abbr}</button>`).join('')}</div>` : '<p>Flawless — every answer correct! 🎉</p>'}
-      <button class="btn primary block" type="button" data-qstart>Try again</button>
-      <button class="btn block" type="button" data-qsetup>Change settings</button>
+      <p class="score-sub">${T('scoreSub', Q.score, Q.list.length)}${store.quiz.best === pct ? T('pb') : T('best', store.quiz.best)}</p>
+      ${missed.length ? `<p class="lbl-sm" style="margin-top:8px">${T('reviewThese')}</p><div class="missed-list">${missed.map(id => `<button class="jump" type="button" data-jump="${id}">${short(byId[id])}</button>`).join('')}</div>` : `<p>${T('flawless')}</p>`}
+      <button class="btn primary block" type="button" data-qstart>${T('tryAgain')}</button>
+      <button class="btn block" type="button" data-qsetup>${T('changeSettings')}</button>
     </div></div>`;
     return;
   }
-  const q = Q.list[Q.i], done = Q.answered !== null;
+  const q = Q.list[Q.i], done = Q.answered !== null, p = byId[q.pid];
   const prog = ((Q.i + (done ? 1 : 0)) / Q.list.length * 100).toFixed(1);
   let explain = '';
   if (done){
-    const ok = Q.answered === q.ans, p = q.p;
+    const ok = Q.answered === q.ans;
     const chosen = byId[Q.answered];
-    const conf = chosen && chosen !== p ? p.confused.find(c => c.id === chosen.id) : null;
+    const ci = chosen && chosen !== p ? p.confused.findIndex(c => c.id === chosen.id) : -1;
     explain = `<div class="explain ${ok ? 'ok' : 'no'}" id="qExplain" aria-live="polite">
-      <h3>${ok ? '✓ Correct!' : `✗ Not quite — it’s ${q.type === 'type' ? cap(p.type) : p.name}`}</h3>
-      ${structBox(p, q.type === 'mono' ? 'ru' : (q.type === 'mononame' ? 'mono' : 'ru'))}
-      <p><b>${p.name} (${p.abbr})</b> — ${p.key}. ${p.cue}</p>
-      <p>💡 ${p.mnem}</p>
-      ${!ok && chosen && chosen !== p ? `<p class="vs">You picked <b>${chosen.name}</b>: ${chosen.key}.${conf ? ` <br>⚠️ ${conf.tip}` : ''}</p>` : ''}
+      <h3>${ok ? T('correct') : T('wrong', q.type === 'type' ? T('typeLong')[p.type] : nm(p))}</h3>
+      ${structBox(p, q.type === 'mononame' ? 'mono' : 'ru')}
+      <p><b>${nm(p)} (${p.abbr})</b> — ${tx(p, 'key')}. ${tx(p, 'cue')}</p>
+      <p>💡 ${tx(p, 'mnem')}</p>
+      ${!ok && chosen && chosen !== p ? `<p class="vs">${T('youPicked', nm(chosen), tx(chosen, 'key'))}${ci >= 0 ? ` <br>⚠️ ${tipOf(p, ci)}` : ''}</p>` : ''}
     </div>
-    <div class="next-bar"><button class="btn primary block" type="button" data-qnext>${Q.i + 1 < Q.list.length ? 'Next question →' : 'See results'}</button></div>`;
+    <div class="next-bar"><button class="btn primary block" type="button" data-qnext>${Q.i + 1 < Q.list.length ? T('next') : T('results')}</button></div>`;
   }
   v.innerHTML = `<div class="quiz-wrap">
     <div class="q-top"><span class="sc">${Q.i + 1} / ${Q.list.length}</span><div class="meter"><i class="m" style="width:${prog}%"></i></div><span class="sc">★ ${Q.score}</span></div>
     <div class="panel opts-row">
-      <span class="q-tag">${QTYPES[q.type].t}</span>
-      ${q.prompt}
-      <div class="opts" role="group" aria-label="Answer options">${q.opts.map((o, i) => {
+      <span class="q-tag">${T('qt')[q.type][0]}</span>
+      ${qPrompt(q)}
+      <div class="opts" role="group" aria-label="${T('answersAria')}">${q.opts.map((id, i) => {
         let cls = '';
-        if (done){ if (o.id === q.ans) cls = 'correct'; else if (o.id === Q.answered) cls = 'wrong'; }
-        return `<button class="opt ${cls}" type="button" data-ans="${o.id}" ${done ? 'disabled' : ''}><span class="k">${'ABCD'[i]}</span><span class="o">${o.html}</span></button>`;
+        if (done){ if (id === q.ans) cls = 'correct'; else if (id === Q.answered) cls = 'wrong'; }
+        return `<button class="opt ${cls}" type="button" data-ans="${id}" ${done ? 'disabled' : ''}><span class="k">${'ABCD'[i]}</span><span class="o">${qOpt(q, id)}</span></button>`;
       }).join('')}</div>
-      ${!done ? '<p class="kbd-hint">Keys: A–D or 1–4</p>' : ''}
+      ${!done ? `<p class="kbd-hint">${T('kbdQuiz')}</p>` : ''}
     </div>
     ${explain}
   </div>`;
   checkOverflow(v);
-  if (done) setTimeout(() => $('#qExplain') && $('#qExplain').scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
 }
 function answer(id){
   if (Q.answered !== null) return;
   const q = Q.list[Q.i]; Q.answered = id;
   const ok = id === q.ans;
-  if (ok) Q.score++; else Q.missed.push(q.p.id);
-  const per = store.quiz.per[q.p.id] || (store.quiz.per[q.p.id] = {c:0, w:0});
+  if (ok) Q.score++; else Q.missed.push(q.pid);
+  const per = store.quiz.per[q.pid] || (store.quiz.per[q.pid] = {c:0, w:0});
   ok ? per.c++ : per.w++;
   store.quiz.answered++; if (ok) store.quiz.correct++;
   save(); renderQuiz();
+  setTimeout(() => $('#qExplain') && $('#qExplain').scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
 }
 function nextQ(){
   if (Q.i + 1 < Q.list.length){ Q.i++; Q.answered = null; renderQuiz(); window.scrollTo({top:0, behavior:'smooth'}); return; }
@@ -1240,35 +1457,35 @@ function nextQ(){
 }
 
 /* =========================================================
-   9. Progress
+   10. Progress
    ========================================================= */
 function renderProgress(){
   const c = {mastered:0, reviewing:0, forgot:0};
   P.forEach(p => { const s = store.status[p.id]; if (s) c[s]++; });
-  const qs = store.quiz, acc = qs.answered ? Math.round(qs.correct / qs.answered * 100) + '%' : '—';
+  const qs = store.quiz, acc = qs.answered ? Math.round(qs.correct / qs.answered * 100) + '%' : '—', st = T('st');
   $('#view-progress').innerHTML = `
-    <div class="view-head"><h1>Your progress</h1><p>Saved automatically on this device.</p></div>
+    <div class="view-head"><h1>${T('progTitle')}</h1><p>${T('progDesc')}</p></div>
     <div class="stats">
-      <div class="stat m"><b>${c.mastered}<small style="font-size:15px;color:var(--muted)"> / 14</small></b><span>Mastered</span></div>
-      <div class="stat r"><b>${c.reviewing}</b><span>Reviewing</span></div>
-      <div class="stat f"><b>${c.forgot}</b><span>Forgot</span></div>
-      <div class="stat"><b>${acc}</b><span>Quiz accuracy${qs.best != null ? ` · best ${qs.best}%` : ''}</span></div>
+      <div class="stat m"><b>${c.mastered}<small style="font-size:15px;color:var(--muted)"> / 14</small></b><span>${st.mastered}</span></div>
+      <div class="stat r"><b>${c.reviewing}</b><span>${st.reviewing}</span></div>
+      <div class="stat f"><b>${c.forgot}</b><span>${st.forgot}</span></div>
+      <div class="stat"><b>${acc}</b><span>${T('quizAcc')}${qs.best != null ? T('bestShort', qs.best) : ''}</span></div>
     </div>
     <div class="panel" style="margin-top:12px">${meterHTML()}</div>
-    <h2 class="section-t">All polymers</h2>
+    <h2 class="section-t">${T('allPolys')}</h2>
     <div class="plist">${P.map(p => {
-      const per = qs.per[p.id], a = per ? `${per.c}/${per.c + per.w} quiz` : 'no quiz yet';
-      return `<button class="prow" type="button" data-jump="${p.id}"><span class="num">${p.n}</span><span class="nm"><b>${p.name}</b><small>${p.abbr} · ${p.key}</small></span><span class="acc">${a}</span>${stChip(p.id)}</button>`;
+      const per = qs.per[p.id], a = per ? T('quizRec', per.c, per.c + per.w) : T('noQuiz');
+      return `<button class="prow" type="button" data-jump="${p.id}"><span class="num">${p.n}</span><span class="nm"><b>${nm(p)}</b><small>${p.abbr} · ${tx(p, 'key')}</small></span><span class="acc">${a}</span>${stChip(p.id)}</button>`;
     }).join('')}</div>
-    <h2 class="section-t">Reset</h2>
+    <h2 class="section-t">${T('reset')}</h2>
     <div class="opts-row" style="max-width:420px">
-      <button class="btn block danger" type="button" data-reset="recall">Reset confidence ratings</button>
-      <button class="btn block danger" type="button" data-reset="quiz">Reset quiz statistics</button>
+      <button class="btn block danger" type="button" data-reset="recall">${T('resetRecall')}</button>
+      <button class="btn block danger" type="button" data-reset="quiz">${T('resetQuiz')}</button>
     </div>`;
 }
 
 /* =========================================================
-   10. Theme
+   11. Theme + language
    ========================================================= */
 const THEME_ICON = {
   system:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
@@ -1278,16 +1495,32 @@ const THEME_ICON = {
 function applyTheme(){
   const t = store.theme;
   if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
-  const b = $('#themeBtn'); b.innerHTML = THEME_ICON[t];
-  b.setAttribute('aria-label', `Theme: ${t}. Tap to change.`); b.title = `Theme: ${t}`;
+  const b = $('#themeBtn'), name = T('themeNames')[t];
+  b.innerHTML = THEME_ICON[t]; b.setAttribute('aria-label', T('theme', name)); b.title = T('theme', name);
 }
 $('#themeBtn').addEventListener('click', () => {
   store.theme = {system:'light', light:'dark', dark:'system'}[store.theme] || 'system';
-  save(); applyTheme(); toast(`Theme: ${cap(store.theme)}`);
+  save(); applyTheme(); toast(T('theme', T('themeNames')[store.theme]));
+});
+function applyStatic(){
+  document.documentElement.lang = store.lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n); });
+  $('#q').placeholder = T('searchPh'); $('#q').setAttribute('aria-label', T('searchAria'));
+  $('#qClear').setAttribute('aria-label', T('clear')); $('#chips').setAttribute('aria-label', T('filterAria'));
+  $('#nav').setAttribute('aria-label', T('nav_study') + ' / ' + T('nav_quiz'));
+  $('#zoomClose').setAttribute('aria-label', T('close')); $('#zoomOut').setAttribute('aria-label', T('zoomOut'));
+  $('#zoomIn').setAttribute('aria-label', T('zoomIn')); $('#zoomRange').setAttribute('aria-label', T('zoomLevel'));
+  const lb = $('#langBtn'); lb.textContent = T('langLabel'); lb.setAttribute('aria-label', T('langAria')); lb.title = T('langAria');
+  applyTheme();
+}
+$('#langBtn').addEventListener('click', () => {
+  store.lang = isTh() ? 'en' : 'th'; save();
+  applyStatic(); renderStudyCards(); onRoute(true);
+  toast(T('langToast'));
 });
 
 /* =========================================================
-   11. Router + global events
+   12. Router + global events
    ========================================================= */
 const ROUTES = ['study', 'recall', 'quiz', 'progress'];
 const hashRoute = () => { const m = location.hash.match(/^#\/(\w+)/); return m && ROUTES.includes(m[1]) ? m[1] : 'study'; };
@@ -1300,7 +1533,7 @@ function go(r){
   onRoute();
 }
 let lastRoute = null;
-function onRoute(){
+function onRoute(keepScroll){
   const r = route();
   ROUTES.forEach(k => { $('#view-' + k).hidden = k !== r; });
   $$('.nav a').forEach(a => a.dataset.route === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -1308,9 +1541,9 @@ function onRoute(){
   if (r === 'quiz') renderQuiz();
   if (r === 'progress') renderProgress();
   if (r === 'study') { refreshStatusChips(); requestAnimationFrame(() => checkOverflow($('#grid'))); }
-  if (lastRoute && lastRoute !== r) window.scrollTo(0, 0);
+  if (keepScroll !== true && lastRoute && lastRoute !== r) window.scrollTo(0, 0);
   lastRoute = r;
-  document.title = `${cap(r)} · Polymer 14`;
+  document.title = `${T('routes')[r]} · Polymer 14`;
 }
 const syncFromHash = () => { current = hashRoute(); onRoute(); };
 window.addEventListener('hashchange', syncFromHash);
@@ -1319,7 +1552,7 @@ window.addEventListener('popstate', syncFromHash);
 document.addEventListener('click', e => {
   const t = e.target;
   let el;
-  if ((el = t.closest('a[data-route], a.brand'))){ e.preventDefault(); go(el.dataset.route || 'study'); return; }
+  if ((el = t.closest('a[data-route]'))){ e.preventDefault(); go(el.dataset.route); return; }
   if ((el = t.closest('[data-jump]'))){ e.preventDefault(); jumpTo(el.dataset.jump); return; }
   if ((el = t.closest('[data-zoom]'))){ openZoom(el.closest('.sx')); return; }
   if ((el = t.closest('[data-setview]'))){ setCardView(el.closest('.card'), el.dataset.setview); return; }
@@ -1340,9 +1573,9 @@ document.addEventListener('click', e => {
   // progress
   if ((el = t.closest('[data-reset]'))){
     const what = el.dataset.reset;
-    if (!confirm(what === 'recall' ? 'Clear all Mastered / Reviewing / Forgot ratings?' : 'Clear all quiz statistics and best score?')) return;
+    if (!confirm(what === 'recall' ? T('confirmRecall') : T('confirmQuiz'))) return;
     if (what === 'recall'){ store.status = {}; R.built = false; } else store.quiz = defaults().quiz;
-    save(); refreshStatusChips(); renderProgress(); toast('Progress reset');
+    save(); refreshStatusChips(); renderProgress(); toast(T('resetDone'));
   }
 });
 
@@ -1361,7 +1594,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- boot ---------- */
-applyTheme();
+applyStatic();
 initStudy();
 onRoute();
 window.addEventListener('load', () => checkOverflow());
