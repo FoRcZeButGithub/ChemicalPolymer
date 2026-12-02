@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d7a6f">
+<meta name="description" content="Memorize the 14 essential polymer structures with clear diagrams, memory tricks, active recall and quizzes.">
+<title>Polymer 14</title>
+<style>
+/* =========================================================
+   Theme tokens
+   ========================================================= */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --surface-2:#eef1f4; --text:#141a22; --muted:#5a6473; --line:#dde2e8;
+  --accent:#0d7a6f; --accent-ink:#ffffff; --accent-soft:#d8f0ec;
+  --add:#2459d6; --add-soft:#e2eaff; --cond:#a8530a; --cond-soft:#fdebd4;
+  --good:#167a3c; --good-soft:#dcf4e4; --warn:#a86b00; --warn-soft:#fdf0d2; --bad:#bf3328; --bad-soft:#fde3e0;
+  --hl:#fde9a6;
+  --el-O:#d12f2f; --el-N:#1f4fd6; --el-Cl:#13823b; --el-F:#0b7a93; --bond:#1b222c;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.06);
+  --radius:18px; --nav-h:66px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1117; --surface:#161b22; --surface-2:#1e252f; --text:#e7ecf3; --muted:#9aa5b4; --line:#2a323d;
+    --accent:#2dd4bf; --accent-ink:#03211d; --accent-soft:#103a35;
+    --add:#86a8ff; --add-soft:#1a2645; --cond:#f6a660; --cond-soft:#38240f;
+    --good:#4ade80; --good-soft:#12301f; --warn:#fbbf24; --warn-soft:#382a0c; --bad:#f87171; --bad-soft:#3a1616;
+    --hl:#4a3d0e;
+    --el-O:#ff7d74; --el-N:#7fa8ff; --el-Cl:#5ad672; --el-F:#4fd0e6; --bond:#e2e8f0;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --surface:#161b22; --surface-2:#1e252f; --text:#e7ecf3; --muted:#9aa5b4; --line:#2a323d;
+  --accent:#2dd4bf; --accent-ink:#03211d; --accent-soft:#103a35;
+  --add:#86a8ff; --add-soft:#1a2645; --cond:#f6a660; --cond-soft:#38240f;
+  --good:#4ade80; --good-soft:#12301f; --warn:#fbbf24; --warn-soft:#382a0c; --bad:#f87171; --bad-soft:#3a1616;
+  --hl:#4a3d0e;
+  --el-O:#ff7d74; --el-N:#7fa8ff; --el-Cl:#5ad672; --el-F:#4fd0e6; --bond:#e2e8f0;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Thai",sans-serif;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);
+  -webkit-tap-highlight-color:transparent;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+h1,h2,h3{margin:0;line-height:1.2}
+p{margin:0}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =========================================================
+   Header + navigation
+   ========================================================= */
+.top{
+  position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:env(safe-area-inset-top) 0 0;
+}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px;letter-spacing:-.01em;margin-right:auto;text-decoration:none;color:inherit}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink)}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:0}
+.icon-btn{
+  width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;flex:none
+}
+.icon-btn:hover{background:var(--surface-2)}
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);padding:4px 6px calc(4px + env(safe-area-inset-bottom));
+}
+.nav a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;
+  text-decoration:none;color:var(--muted);font-size:12px;font-weight:600;border-radius:14px;
+}
+.nav a svg{width:24px;height:24px}
+.nav a[aria-current="page"]{color:var(--accent)}
+.nav a[aria-current="page"] .nav-ic{background:var(--accent-soft)}
+.nav-ic{padding:3px 16px;border-radius:999px;display:grid;place-items:center;transition:background .2s}
+@media (min-width:900px){
+  body{padding-bottom:32px}
+  .nav{position:static;border:0;padding:0;display:flex;gap:4px;background:transparent}
+  .nav a{flex-direction:row;min-height:44px;padding:0 14px;font-size:14px;gap:8px}
+  .nav a svg{width:20px;height:20px}
+  .nav-ic{padding:0;background:none !important}
+  .nav a[aria-current="page"]{background:var(--accent-soft)}
+  .nav a:hover{background:var(--surface-2)}
+}
+
+main{max-width:1180px;margin:0 auto;padding:16px}
+.view-head{margin:4px 0 14px}
+.view-head h1{font-size:24px;letter-spacing:-.02em}
+.view-head p{color:var(--muted);margin-top:4px;font-size:15px}
+
+/* =========================================================
+   Study toolbar
+   ========================================================= */
+.toolbar{
+  position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:20;background:var(--bg);
+  margin:0 -16px 12px;padding:8px 16px 10px;
+}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.search input{
+  width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+  padding:0 44px 0 44px;font-size:16px;
+}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--muted);border-radius:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap
+}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.result-count{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* =========================================================
+   Cards
+   ========================================================= */
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;scroll-margin-top:150px;
+  transition:box-shadow .3s,border-color .3s
+}
+.card.flash{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.card-h{display:flex;align-items:flex-start;gap:12px}
+.num{flex:none;width:36px;height:36px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;font-weight:750;font-size:15px}
+.ttl{flex:1;min-width:0}
+.ttl h2{font-size:19px;letter-spacing:-.01em}
+.ttl p{color:var(--muted);font-size:14px;margin-top:2px}
+.st{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.st.mastered{background:var(--good-soft);color:var(--good)}
+.st.reviewing{background:var(--warn-soft);color:var(--warn)}
+.st.forgot{background:var(--bad-soft);color:var(--bad)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.badge.addition{background:var(--add-soft);color:var(--add)}
+.badge.condensation{background:var(--cond-soft);color:var(--cond)}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:42px;border:0;border-radius:11px;background:transparent;font-weight:650;font-size:14px;color:var(--muted);padding:0 8px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* Structure area */
+.sx{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sx-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:12px 10px 44px;overscroll-behavior-x:contain}
+.sx-row{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.fig{margin:0;display:block}
+.fig figcaption{text-align:center;font-size:13.5px;color:var(--muted);margin-top:2px}
+.fig figcaption b{color:var(--text);font-weight:650}
+.fig .note{display:block;font-size:12.5px;color:var(--warn);margin-top:2px}
+.plus{display:block;text-align:center;font-size:22px;font-weight:300;color:var(--muted);line-height:1}
+.zoom-btn{position:absolute;bottom:6px;right:6px;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted)}
+.zoom-btn:hover{color:var(--text)}
+.swipe-hint{display:none;position:absolute;left:10px;bottom:15px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface-2);padding:2px 10px;border-radius:999px;pointer-events:none}
+.sx.over .swipe-hint{display:block}
+.eq{font-family:"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif;font-size:17px;text-align:center;color:var(--text);overflow-wrap:anywhere}
+.eq small{display:block;font-family:system-ui,sans-serif;font-size:12.5px;color:var(--muted)}
+
+/* Chemical SVG */
+.chem{display:block;margin:0 auto;height:auto;width:calc(var(--w) * var(--k,1.12));max-width:100%;min-width:calc(var(--w) * .75);overflow:visible}
+.chem line,.chem path.br{stroke:var(--bond);stroke-width:2.1;stroke-linecap:round;fill:none}
+.chem circle.aro{fill:none;stroke:var(--bond);stroke-width:1.8}
+.chem .hl line{stroke:var(--hl);stroke-width:22;stroke-linecap:round}
+.chem .hl rect,.chem .hl circle{fill:var(--hl)}
+.chem text{font-family:Arial,Helvetica,sans-serif;font-size:18px;fill:var(--bond)}
+.chem text.n{font-style:italic;font-size:16px}
+.chem .el-O{fill:var(--el-O)} .chem .el-N{fill:var(--el-N)} .chem .el-Cl{fill:var(--el-Cl)} .chem .el-F{fill:var(--el-F)}
+
+/* Memory trick */
+.mem{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.mem-h{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;gap:6px}
+.cue{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface-2)}
+.cue-ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:var(--surface)}
+.cue b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.cue p{font-size:15px}
+.cue p.k{font-weight:700}
+.cue p.sub{font-size:14px;color:var(--muted);margin-top:4px}
+.cue.c-key{background:var(--hl);}
+.cue.c-key b,.cue.c-key p.sub{color:inherit;opacity:.8}
+.cue.c-warn{background:var(--bad-soft)}
+.cue.c-warn b{color:var(--bad)}
+.cue ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.cue li{font-size:14.5px}
+.jump{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--bad);color:var(--bad);background:transparent;font-weight:700;font-size:13px;margin-right:4px}
+.pe-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pe-compare figure{margin:0;background:var(--surface-2);border-radius:14px;padding:10px;text-align:center}
+.pe-compare svg{width:100%;height:auto;display:block}
+.pe-compare svg path{fill:none;stroke:var(--bond);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pe-compare figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.pe-compare figcaption b{display:block;color:var(--text);font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:40px 16px}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn{
+  min-height:50px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+  font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px
+}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* =========================================================
+   Recall
+   ========================================================= */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.recall-wrap,.quiz-wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.opts-row{display:flex;flex-direction:column;gap:10px}
+.lbl-sm{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px;display:block}
+.meter{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.meter .m{background:var(--good)} .meter .r{background:var(--warn)} .meter .f{background:var(--bad)}
+.meter-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
+.meter-legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--surface-2);border:1px solid var(--line)}
+.meter-legend .m::before{background:var(--good);border:0} .meter-legend .r::before{background:var(--warn);border:0} .meter-legend .f::before{background:var(--bad);border:0}
+.rc-meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);font-weight:600}
+.rc-card{display:flex;flex-direction:column;gap:14px}
+.rc-q{font-size:15px;color:var(--muted);text-align:center}
+.rc-name{text-align:center;padding:18px 0 8px}
+.rc-name h2{font-size:28px;letter-spacing:-.02em}
+.rc-name p{color:var(--muted);margin-top:4px}
+.reveal{
+  min-height:120px;border:2px dashed var(--line);border-radius:16px;background:var(--surface-2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:17px;color:var(--muted);width:100%
+}
+.reveal:hover{border-color:var(--accent);color:var(--accent)}
+.reveal small{font-weight:500;font-size:13px}
+.answer{display:flex;flex-direction:column;gap:12px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.answer-name{text-align:center}
+.answer-name h2{font-size:24px}
+.answer-name p{color:var(--muted)}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate button{min-height:64px;border-radius:14px;border:2px solid transparent;font-weight:750;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.rate button small{font-weight:500;font-size:11.5px;opacity:.85}
+.rate .f{background:var(--bad-soft);color:var(--bad)}
+.rate .r{background:var(--warn-soft);color:var(--warn)}
+.rate .m{background:var(--good-soft);color:var(--good)}
+.rate button:hover{border-color:currentColor}
+.hint-btn{align-self:center;border:0;background:none;color:var(--accent);font-weight:700;min-height:40px;padding:0 12px;border-radius:10px}
+.kbd-hint{font-size:12.5px;color:var(--muted);text-align:center}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* =========================================================
+   Quiz
+   ========================================================= */
+.tgl-list{display:flex;flex-direction:column;gap:8px}
+.tgl{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:left;width:100%}
+.tgl .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.tgl[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tgl[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tgl span.t{font-weight:650}
+.tgl span.d{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface-2);padding:4px;border-radius:14px}
+.seg3 button{min-height:44px;border:0;border-radius:11px;background:transparent;font-weight:700;color:var(--muted)}
+.seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.q-top{display:flex;align-items:center;gap:12px}
+.q-top .meter{flex:1}
+.q-top .sc{font-weight:750;font-size:14px;color:var(--muted);white-space:nowrap}
+.q-text{font-size:18px;font-weight:650;text-align:center;line-height:1.35}
+.q-tag{align-self:center;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border-radius:14px;
+  border:2px solid var(--line);background:var(--surface);text-align:left;width:100%;transition:border-color .15s,background .15s
+}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--muted)}
+.opt .o{flex:1;min-width:0;font-size:15.5px}
+.opt .o small{display:block;color:var(--muted);font-size:13px}
+.opt.correct{border-color:var(--good);background:var(--good-soft)}
+.opt.correct .k{background:var(--good);color:var(--surface)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:var(--surface)}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.correct):not(.wrong){opacity:.6}
+.explain{border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;animation:pop .25s ease}
+.explain.ok{background:var(--good-soft)} .explain.no{background:var(--bad-soft)}
+.explain h3{font-size:17px}
+.explain.ok h3{color:var(--good)} .explain.no h3{color:var(--bad)}
+.explain .sx{background:var(--surface)}
+.explain p{font-size:14.5px}
+.explain .vs{border-top:1px solid rgba(127,127,127,.25);padding-top:8px}
+.next-bar{position:sticky;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);z-index:10}
+@media (min-width:900px){.next-bar{bottom:16px}}
+.score-big{font-size:56px;font-weight:800;letter-spacing:-.03em;text-align:center;line-height:1}
+.score-sub{text-align:center;color:var(--muted)}
+.missed-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+
+/* =========================================================
+   Progress
+   ========================================================= */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.stat.m b{color:var(--good)} .stat.r b{color:var(--warn)} .stat.f b{color:var(--bad)}
+.plist{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.prow{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%}
+.prow:last-child{border-bottom:0}
+.prow:hover{background:var(--surface-2)}
+.prow .nm{flex:1;min-width:0}
+.prow .nm b{display:block;font-size:15px}
+.prow .nm small{color:var(--muted);font-size:13px}
+.acc{font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.section-t{font-size:15px;font-weight:750;margin:18px 0 10px}
+.danger{color:var(--bad);border-color:var(--bad)}
+
+/* =========================================================
+   Zoom dialog
+   ========================================================= */
+dialog.zoom{border:0;padding:0;width:min(100vw,1000px);max-width:100vw;height:min(100dvh,760px);max-height:100dvh;border-radius:0;background:var(--surface);color:var(--text)}
+@media (min-width:700px){dialog.zoom{border-radius:20px;height:min(90dvh,760px)}}
+dialog.zoom::backdrop{background:rgba(0,0,0,.55)}
+.zoom-in{display:flex;flex-direction:column;height:100%}
+.zoom-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.zoom-bar h3{flex:1;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zoom-ctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.zoom-ctl input{flex:1;accent-color:var(--accent);height:32px}
+.zoom-body{flex:1;overflow:auto;padding:20px;-webkit-overflow-scrolling:touch}
+.zoom-body .chem{width:calc(var(--w) * var(--z,1.5));max-width:none;min-width:0}
+.zoom-body .sx-row{gap:16px}
+.zoom-body .fig{width:max-content;margin:0 auto}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:60;box-shadow:var(--shadow);animation:pop .2s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/study" aria-label="Polymer 14 home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><circle cx="12" cy="11" r="2.6"/></svg>
+      </span>
+      <span>Polymer 14<small>Essential structures</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/study" data-route="study"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6M8 11h6"/></svg></span>Study</a>
+      <a href="#/recall" data-route="recall"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></span>Recall</a>
+      <a href="#/quiz" data-route="quiz"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span>Quiz</a>
+      <a href="#/progress" data-route="progress"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Progress</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme"></button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-study" data-view>
+    <div class="view-head">
+      <h1>Study deck</h1>
+      <p>Browse all 14 structures. Flip each card between the repeating unit and its monomer(s).</p>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search name, abbreviation, monomer…" autocomplete="off" aria-label="Search polymers">
+        <button class="clear" id="qClear" type="button" aria-label="Clear search" hidden>✕</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="result-count" id="count" aria-live="polite"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No polymers match. Try another search or filter.</p>
+  </section>
+
+  <section id="view-recall" data-view hidden></section>
+  <section id="view-quiz" data-view hidden></section>
+  <section id="view-progress" data-view hidden></section>
+</main>
+
+<dialog class="zoom" id="zoom" aria-labelledby="zoomTitle">
+  <div class="zoom-in">
+    <div class="zoom-bar">
+      <h3 id="zoomTitle">Structure</h3>
+      <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="zoom-body" id="zoomBody"></div>
+    <div class="zoom-ctl">
+      <button class="icon-btn" type="button" data-z="-1" aria-label="Zoom out">−</button>
+      <input type="range" id="zoomRange" min="0.6" max="3.5" step="0.1" value="1.5" aria-label="Zoom level">
+      <button class="icon-btn" type="button" data-z="1" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   1. Tiny chemical-structure engine (pure SVG)
+   ========================================================= */
+const L = 46;                       // standard bond length (px in viewBox units)
+const CHW = {H:13.6,C:13.6,N:13.6,O:14.6,F:11.6,l:5,'(':6.5,')':6.5};
+const cw = ch => /[0-9]/.test(ch) ? 7.6 : (CHW[ch] ?? 12.5);
+const lw = t => [...t].reduce((a, c) => a + cw(c), 0);
+const r2 = v => Math.round(v * 10) / 10;
+
+function S(){ return {atoms:{}, bonds:[], circles:[], brackets:[]}; }
+function at(s, id, x, y, label = '', o = {}){
+  s.atoms[id] = {id, x, y, label, anchor:o.anchor || 'middle', hl:!!o.hl};
+  return id;
+}
+function bd(s, a, b, order = 1, inner = null){ s.bonds.push({a, b, order, inner}); }
+
+function box(a){
+  const w = lw(a.label), f = a.label[0], l = a.label[a.label.length - 1];
+  let x0;
+  if (a.anchor === 'start') x0 = a.x - cw(f) / 2;
+  else if (a.anchor === 'end') x0 = a.x + cw(l) / 2 - w;
+  else x0 = a.x - w / 2;
+  return {x0, x1:x0 + w, y0:a.y - 10, y1:a.y + 10};
+}
+// Trim a bond so it stops at the edge of a text label
+function clip(a, toward, bx, pad = 3){
+  const dx = toward.x - a.x, dy = toward.y - a.y;
+  let t = 1;
+  if (dx > 0) t = Math.min(t, (bx.x1 + pad - a.x) / dx); else if (dx < 0) t = Math.min(t, (bx.x0 - pad - a.x) / dx);
+  if (dy > 0) t = Math.min(t, (bx.y1 + pad - a.y) / dy); else if (dy < 0) t = Math.min(t, (bx.y0 - pad - a.y) / dy);
+  return {x:a.x + dx * t, y:a.y + dy * t};
+}
+function elClass(t){
+  if (/Cl/.test(t)) return 'el-Cl';
+  if (/F/.test(t)) return 'el-F';
+  if (/O/.test(t)) return 'el-O';
+  if (/N/.test(t)) return 'el-N';
+  return '';
+}
+function labelSVG(a){
+  const segs = [];
+  for (const ch of a.label){
+    const sub = /[0-9]/.test(ch), last = segs[segs.length - 1];
+    if (last && last.sub === sub) last.t += ch; else segs.push({t:ch, sub});
+  }
+  let x = a.x, anchor = 'middle';
+  if (a.anchor === 'start'){ x = a.x - cw(a.label[0]) / 2; anchor = 'start'; }
+  else if (a.anchor === 'end'){ x = a.x + cw(a.label[a.label.length - 1]) / 2; anchor = 'end'; }
+  let inner = '', down = false;
+  for (const sg of segs){
+    if (sg.sub){ inner += `<tspan dy="5" font-size="12.5">${sg.t}</tspan>`; down = true; }
+    else { inner += `<tspan${down ? ' dy="-5"' : ''}>${sg.t}</tspan>`; down = false; }
+  }
+  return `<text x="${r2(x)}" y="${r2(a.y + 6.4)}" text-anchor="${anchor}" class="${elClass(a.label)}">${inner}</text>`;
+}
+const ln = (x1, y1, x2, y2) => `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}"/>`;
+function bondSVG(s, b){
+  const A = s.atoms[b.a], B = s.atoms[b.b];
+  const p = A.label ? clip(A, B, box(A)) : {x:A.x, y:A.y};
+  const q = B.label ? clip(B, A, box(B)) : {x:B.x, y:B.y};
+  const dx = q.x - p.x, dy = q.y - p.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+  if (b.order === 1) return ln(p.x, p.y, q.x, q.y);
+  if (b.order === 2){
+    if (b.inner){
+      const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+      const sg = ((b.inner.x - mx) * nx + (b.inner.y - my) * ny) > 0 ? 1 : -1, o = 6.5 * sg, sh = .17;
+      return ln(p.x, p.y, q.x, q.y) + ln(p.x + dx * sh + nx * o, p.y + dy * sh + ny * o, q.x - dx * sh + nx * o, q.y - dy * sh + ny * o);
+    }
+    const o = 3.4;
+    return ln(p.x + nx * o, p.y + ny * o, q.x + nx * o, q.y + ny * o) + ln(p.x - nx * o, p.y - ny * o, q.x - nx * o, q.y - ny * o);
+  }
+  const o = 5;
+  return ln(p.x, p.y, q.x, q.y) + ln(p.x + nx * o, p.y + ny * o, q.x + nx * o, q.y + ny * o) + ln(p.x - nx * o, p.y - ny * o, q.x - nx * o, q.y - ny * o);
+}
+const escAttr = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function render(s, aria){
+  const ats = Object.values(s.atoms);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const ext = (a, b, c, d) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d); };
+  for (const a of ats){
+    if (a.label){ const b = box(a); ext(b.x0 - 6, b.y0 - 5, b.x1 + 6, b.y1 + 5); }
+    else ext(a.x - 10, a.y - 10, a.x + 10, a.y + 10);
+  }
+  for (const c of s.circles) ext(c.cx - c.r, c.cy - c.r, c.cx + c.r, c.cy + c.r);
+  for (const b of s.brackets) ext(b.x - 10, b.y1, b.x + 20, b.y2 + 14);
+  const pad = 6; x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const w = x1 - x0, h = y1 - y0;
+
+  // highlighter layer (key functional group)
+  let hl = '';
+  for (const b of s.bonds){
+    const A = s.atoms[b.a], B = s.atoms[b.b];
+    if (A.hl && B.hl) hl += ln(A.x, A.y, B.x, B.y);
+  }
+  for (const a of ats) if (a.hl){
+    if (a.label){ const b = box(a); hl += `<rect x="${r2(b.x0 - 5)}" y="${r2(b.y0 - 4)}" width="${r2(b.x1 - b.x0 + 10)}" height="${r2(b.y1 - b.y0 + 8)}" rx="11"/>`; }
+    else hl += `<circle cx="${r2(a.x)}" cy="${r2(a.y)}" r="11"/>`;
+  }
+  const bonds = s.bonds.map(b => bondSVG(s, b)).join('');
+  const circles = s.circles.map(c => `<circle class="aro" cx="${r2(c.cx)}" cy="${r2(c.cy)}" r="${r2(c.r)}"/>`).join('');
+  const brs = s.brackets.map(b => {
+    const d = b.side === 'L' ? 8 : -8;
+    return `<path class="br" d="M${r2(b.x + d)} ${r2(b.y1)}H${r2(b.x)}V${r2(b.y2)}H${r2(b.x + d)}"/>` +
+      (b.side === 'R' ? `<text class="n" x="${r2(b.x + 4)}" y="${r2(b.y2 + 10)}">n</text>` : '');
+  }).join('');
+  const labels = ats.filter(a => a.label).map(labelSVG).join('');
+  return `<svg class="chem" xmlns="http://www.w3.org/2000/svg" viewBox="${r2(x0)} ${r2(y0)} ${r2(w)} ${r2(h)}" width="${Math.round(w)}" height="${Math.round(h)}" style="--w:${Math.round(w)}px" role="img" aria-label="${escAttr(aria)}"><g class="hl">${hl}</g><g>${bonds}${circles}${brs}</g><g>${labels}</g></svg>`;
+}
+
+/* ---------- building blocks ---------- */
+function ring(s, p, cx, cy, r, start, n = 6, o = {}){
+  const ids = [];
+  for (let k = 0; k < n; k++){
+    const t = (start + k * 360 / n) * Math.PI / 180;
+    ids.push(at(s, p + k, cx + r * Math.cos(t), cy + r * Math.sin(t), (o.labels && o.labels[k]) || '', {hl:o.hl}));
+  }
+  for (let k = 0; k < n; k++){
+    const dbl = o.doubles && o.doubles.includes(k);
+    bd(s, ids[k], ids[(k + 1) % n], dbl ? 2 : 1, dbl ? {x:cx, y:cy} : null);
+  }
+  if (n === 6 && !o.doubles && o.aromatic !== false) s.circles.push({cx, cy, r:r * .6});
+  return ids;
+}
+// substituent on a backbone carbon; dir +1 = down, -1 = up
+function sub(s, par, spec, dir, hl){
+  const P = s.atoms[par], x = P.x, y = P.y, u = par + (dir > 0 ? 'd' : 'u');
+  switch (spec){
+    case 'Ph': { const r = ring(s, u + 'r', x, y + dir * 2 * L, L, dir > 0 ? -90 : 90, 6, {hl}); bd(s, par, r[0]); return; }
+    case 'CN':
+      at(s, u + 'c', x, y + dir * L, 'C', {hl}); at(s, u + 'n', x, y + dir * 2 * L, 'N', {hl});
+      bd(s, par, u + 'c'); bd(s, u + 'c', u + 'n', 3); return;
+    case 'COOCH3':
+      at(s, u + 'c', x, y + L, 'C', {hl}); bd(s, par, u + 'c');
+      at(s, u + 'o1', x - .87 * L, y + 1.5 * L, 'O', {hl}); bd(s, u + 'c', u + 'o1', 2);
+      at(s, u + 'o2', x + .87 * L, y + 1.5 * L, 'O', {hl}); bd(s, u + 'c', u + 'o2');
+      at(s, u + 'm', x + .87 * L, y + 2.5 * L, 'CH3', {anchor:'start', hl}); bd(s, u + 'o2', u + 'm'); return;
+    case 'OCOCH3':
+      at(s, u + 'o', x, y + L, 'O', {hl}); bd(s, par, u + 'o');
+      at(s, u + 'c', x, y + 2 * L, 'C', {hl}); bd(s, u + 'o', u + 'c');
+      at(s, u + 'o1', x - .87 * L, y + 2.5 * L, 'O', {hl}); bd(s, u + 'c', u + 'o1', 2);
+      at(s, u + 'm', x + .87 * L, y + 2.5 * L, 'CH3', {anchor:'start', hl}); bd(s, u + 'c', u + 'm'); return;
+    default:
+      at(s, u, x, y + dir * L, spec, {anchor:'start', hl}); bd(s, par, u);
+  }
+}
+// CH2=CXY monomer or –[CH2–CXY]– repeating unit (displayed formula)
+function vinyl(subs, poly, hlIdx = []){
+  const s = S(), X = 1.25 * L;
+  at(s, 'c1', 0, 0, 'C'); at(s, 'c2', X, 0, 'C'); bd(s, 'c1', 'c2', poly ? 1 : 2);
+  const spots = [['c1', -1], ['c1', 1], ['c2', -1], ['c2', 1]];
+  subs.forEach((sp, i) => sub(s, spots[i][0], sp, spots[i][1], hlIdx.includes(i)));
+  if (poly){
+    // brackets sit just outside anything that would collide with them (or with the "n")
+    const h = L + 14, lim = h + 18;
+    let xl = -.5 * L, xr = X + .5 * L;
+    for (const a of Object.values(s.atoms)){
+      if (a.id === 'c1' || a.id === 'c2') continue;
+      const b = a.label ? box(a) : {x0:a.x - 5, x1:a.x + 5, y0:a.y - 5, y1:a.y + 5};
+      if (b.y0 < lim && b.y1 > -lim){ xr = Math.max(xr, b.x1 + 10); xl = Math.min(xl, b.x0 - 10); }
+    }
+    at(s, 'gl', xl - .45 * L, 0); at(s, 'gr', xr + .45 * L, 0); bd(s, 'gl', 'c1'); bd(s, 'c2', 'gr');
+    s.brackets.push({x:xl, y1:-h, y2:h, side:'L'}, {x:xr, y1:-h, y2:h, side:'R'});
+  }
+  return s;
+}
+// horizontal chain of condensed groups
+function chain(s, items, y = 0){
+  let x = 0, prev = null, prevHw = 0, prevGhost = false;
+  for (const it of items){
+    if (it.ring){
+      const cx = (prev ? x + L + Math.max(0, prevHw - 8) : x) + L;
+      const r = ring(s, it.id, cx, y, L, 180, 6, {hl:it.hl});
+      if (prev) bd(s, prev, r[0], it.bo || 1);
+      prev = r[3]; x = cx + L; prevHw = 0; prevGhost = false; continue;
+    }
+    const hw = it.label ? lw(it.label) / 2 : 0;
+    if (prev) x += ((it.ghost || prevGhost) ? .85 * L : L) + Math.max(0, prevHw - 8) + Math.max(0, hw - 8);
+    at(s, it.id, x, y, it.label || '', {hl:it.hl});
+    if (prev) bd(s, prev, it.id, it.bo || 1);
+    if (it.up){ at(s, it.id + 'u', x, y - L, it.up.label, {hl:it.up.hl, anchor:'middle'}); bd(s, it.id, it.id + 'u', it.up.order || 1); }
+    if (it.down){ at(s, it.id + 'd', x, y + L, it.down.label, {hl:it.down.hl, anchor:'middle'}); bd(s, it.id, it.id + 'd', it.down.order || 1); }
+    prev = it.id; prevHw = hw; prevGhost = !!it.ghost;
+  }
+  return s;
+}
+function chainBrackets(s, gl, first, last, gr){
+  const A = s.atoms;
+  const le = a => a.label ? box(a).x0 : a.x, re = a => a.label ? box(a).x1 : a.x;
+  const xl = (A[gl].x + le(A[first])) / 2, xr = (re(A[last]) + A[gr].x) / 2;
+  let top = -26, bot = 26;
+  for (const a of Object.values(A)) if (a.label){ const b = box(a); top = Math.min(top, b.y0 - 6); bot = Math.max(bot, b.y1 + 6); }
+  s.brackets.push({x:xl, y1:top, y2:bot, side:'L'}, {x:xr, y1:top, y2:bot, side:'R'});
+  return s;
+}
+const CO = {label:'O', order:2, hl:true};
+const NH = {label:'H', hl:true};
+
+/* ---------- specific molecules ---------- */
+function caprolactam(){
+  const s = S(), n = 7, r = L / (2 * Math.sin(Math.PI / n));
+  const ang = k => (-90 + k * 360 / n) * Math.PI / 180;
+  for (let k = 0; k < n; k++) at(s, 'v' + k, r * Math.cos(ang(k)), r * Math.sin(ang(k)), k === 1 ? 'N' : '', {hl:k <= 1});
+  for (let k = 0; k < n; k++) bd(s, 'v' + k, 'v' + ((k + 1) % n));
+  at(s, 'o', 0, -r - L, 'O', {hl:true}); bd(s, 'v0', 'o', 2);
+  at(s, 'h', (r + .85 * L) * Math.cos(ang(1)), (r + .85 * L) * Math.sin(ang(1)), 'H', {hl:true}); bd(s, 'v1', 'h');
+  return s;
+}
+function formaldehyde(){
+  const s = S();
+  at(s, 'c', 0, 0, 'C', {hl:true}); at(s, 'o', 1.15 * L, 0, 'O', {hl:true}); bd(s, 'c', 'o', 2);
+  at(s, 'h1', -.87 * L, -.6 * L, 'H'); at(s, 'h2', -.87 * L, .6 * L, 'H'); bd(s, 'c', 'h1'); bd(s, 'c', 'h2');
+  return s;
+}
+function phenol(){
+  const s = S(), r = ring(s, 'r', 0, 0, L, -90);
+  at(s, 'o', 0, -2 * L, 'OH', {anchor:'start', hl:true}); bd(s, r[0], 'o');
+  return s;
+}
+const dir = deg => [Math.cos(deg * Math.PI / 180), Math.sin(deg * Math.PI / 180)];
+function triazine(s){ return ring(s, 't', 0, 0, L, -90, 6, {labels:['', 'N', '', 'N', '', 'N'], doubles:[0, 2, 4]}); }
+function melamine(){
+  const s = S(), t = triazine(s);
+  [[0, 'NH2', 'start'], [2, 'NH2', 'start'], [4, 'H2N', 'end']].forEach(([k, lab, anc]) => {
+    const [ux, uy] = dir(-90 + k * 60), v = s.atoms[t[k]];
+    at(s, 'a' + k, v.x + ux * L, v.y + uy * L, lab, {anchor:anc, hl:true}); bd(s, t[k], 'a' + k);
+  });
+  return s;
+}
+function mfNetwork(){
+  const s = S(), t = triazine(s);
+  // arm: ring C → N–H → CH2 → (to next ring). Top arm goes straight up; lower arms turn horizontal.
+  [[0, 'NH', 'CH2', 'start', [0, -1], 1.05 * L], [2, 'NH', 'CH2', 'start', [1, 0], 1.55 * L], [4, 'HN', 'CH2', 'end', [-1, 0], 1.55 * L]].forEach(([k, n, c, anc, [hx, hy], d]) => {
+    const [ux, uy] = dir(-90 + k * 60), v = s.atoms[t[k]];
+    const nx = v.x + ux * L, ny = v.y + uy * L, cx = nx + hx * d, cy = ny + hy * d;
+    at(s, 'n' + k, nx, ny, n, {anchor:anc, hl:true});
+    at(s, 'c' + k, cx, cy, c, {anchor:k === 0 ? 'start' : 'middle', hl:true});
+    at(s, 'g' + k, cx + hx * (k === 0 ? .85 * L : 1.1 * L), cy + hy * .85 * L);
+    bd(s, t[k], 'n' + k); bd(s, 'n' + k, 'c' + k); bd(s, 'c' + k, 'g' + k);
+  });
+  return s;
+}
+function bakelite(){
+  const s = S(), D = 3.46 * L;
+  const A = ring(s, 'a', 0, 0, L, -90), B = ring(s, 'b', D, 0, L, -90);
+  at(s, 'ao', 0, -2 * L, 'OH', {anchor:'start'}); bd(s, A[0], 'ao');
+  at(s, 'bo', D, -2 * L, 'OH', {anchor:'start'}); bd(s, B[0], 'bo');
+  at(s, 'm', D / 2, -L, 'CH2', {hl:true}); bd(s, A[1], 'm'); bd(s, 'm', B[5]);
+  const arm = (v, deg, id) => {
+    const [ux, uy] = dir(deg), V = s.atoms[v];
+    at(s, id, V.x + ux * L, V.y + uy * L, 'CH2', {hl:true});
+    at(s, id + 'g', V.x + ux * 1.85 * L, V.y + uy * 1.85 * L);
+    bd(s, v, id); bd(s, id, id + 'g');
+  };
+  arm(A[5], 210, 'x1'); arm(A[3], 90, 'x2'); arm(B[1], -30, 'x3'); arm(B[3], 90, 'x4');
+  return s;
+}
+// LDPE vs HDPE schematic
+function zig(x, y, deg, n, step = 9, amp = 4){
+  const [ux, uy] = dir(deg), nx = -uy, ny = ux; let d = `M${r2(x)} ${r2(y)}`;
+  for (let i = 1; i <= n; i++){ const o = (i % 2 ? amp : -amp); d += `L${r2(x + ux * step * i + nx * o)} ${r2(y + uy * step * i + ny * o)}`; }
+  return d;
+}
+function peSchematic(){
+  let hd = ''; for (let i = 0; i < 5; i++) hd += `<path d="${zig(8, 16 + i * 14, 0, 24)}"/>`;
+  const ld = [zig(8, 54, 0, 24), zig(44, 54, -60, 4), zig(62, 36, -10, 4), zig(98, 54, 60, 5), zig(108, 72, 150, 3),
+    zig(152, 54, -55, 5), zig(170, 26, 20, 3), zig(196, 54, 70, 4), zig(62, 54, 120, 3)].map(d => `<path d="${d}"/>`).join('');
+  return `<div class="pe-compare">
+    <figure><svg viewBox="0 0 232 96" aria-label="HDPE: straight chains packed side by side">${hd}</svg>
+      <figcaption><b>HDPE · linear</b>Chains stack tightly → dense, stiff (milk jugs, pipes) · ♻ 2</figcaption></figure>
+    <figure><svg viewBox="0 0 232 96" aria-label="LDPE: branched chain">${ld}</svg>
+      <figcaption><b>LDPE · branched</b>Branches keep chains apart → light, soft (cling film, bags) · ♻ 4</figcaption></figure>
+  </div>`;
+}
+
+/* =========================================================
+   2. Polymer data
+   ========================================================= */
+const H4 = ['H', 'H', 'H', 'H'];
+const P = [
+{
+  id:'pe', n:1, name:'Polyethylene', abbr:'PE', aka:'LDPE / HDPE · polythene', type:'addition', set:'Thermoplastic', code:'2 / 4',
+  tags:['addition','hydrocarbon'],
+  mono:'Ethene (ethylene)', ruF:'–[CH₂–CH₂]ₙ–', eq:'n CH₂=CH₂ → –[CH₂–CH₂]ₙ–',
+  key:'Only C and H — every position is H',
+  cue:'The “blank template”: nothing hangs off the chain. Swap one H and you get PP (CH₃), PVC (Cl), PS (ring)…',
+  objects:['thin carrier bags','cling film','milk jugs','squeeze bottles'],
+  mnem:'PE = “Plain Ethylene” — two carbons, four H, zero decoration. HDPE: neat stack of straight spaghetti → Heavy & Hard. LDPE: tangled bush of branches → Light & Loose.',
+  extra:'ldpe',
+  confused:[{id:'pp', tip:'PP has a CH₃ on every second carbon; PE has only H.'},{id:'ptfe', tip:'Same C–C skeleton, but PTFE swaps every H for F.'}],
+  ru:() => vinyl(H4, true), monos:[{name:'Ethene', f:'CH₂=CH₂', s:() => vinyl(H4, false)}]
+},
+{
+  id:'pp', n:2, name:'Polypropylene', abbr:'PP', aka:'polypropene', type:'addition', set:'Thermoplastic', code:'5',
+  tags:['addition','hydrocarbon'],
+  mono:'Propene (propylene)', ruF:'–[CH₂–CH(CH₃)]ₙ–', eq:'n CH₂=CH–CH₃ → –[CH₂–CH(CH₃)]ₙ–',
+  key:'Methyl –CH₃ on every other carbon',
+  cue:'Propene has 3 carbons: 2 go into the backbone, the 3rd hangs off as a CH₃.',
+  objects:['yogurt tubs','microwave-safe food boxes','car bumpers','ropes'],
+  mnem:'“Propylene is Pointy” — every second carbon sticks out a little CH₃ finger. 3 carbons in propene.',
+  confused:[{id:'pe', tip:'PE has no CH₃ — only H.'},{id:'pmma', tip:'PMMA also has a backbone CH₃, but the same carbon also carries –COOCH₃.'}],
+  ru:() => vinyl(['H', 'H', 'H', 'CH3'], true, [3]), monos:[{name:'Propene', f:'CH₂=CH–CH₃', s:() => vinyl(['H', 'H', 'H', 'CH3'], false, [3])}]
+},
+{
+  id:'pvc', n:3, name:'Polyvinyl chloride', abbr:'PVC', aka:'vinyl', type:'addition', set:'Thermoplastic', code:'3',
+  tags:['addition','halogen'],
+  mono:'Chloroethene (vinyl chloride)', ruF:'–[CH₂–CHCl]ₙ–', eq:'n CH₂=CHCl → –[CH₂–CHCl]ₙ–',
+  key:'Chlorine –Cl on every other carbon',
+  cue:'The only one of the 14 with chlorine. One H of PE swapped for Cl.',
+  objects:['water & drain pipes','window frames','cable insulation','vinyl flooring'],
+  mnem:'PVC = “Pipes Very Chlorinated” — picture green chlorine gas flowing through a grey PVC pipe.',
+  confused:[{id:'ptfe', tip:'PTFE is ALL fluorine (4 per unit); PVC has just one Cl per unit.'},{id:'pva', tip:'Same “vinyl” name, but PVA carries –OH, not –Cl.'}],
+  ru:() => vinyl(['H', 'H', 'H', 'Cl'], true, [3]), monos:[{name:'Chloroethene (vinyl chloride)', f:'CH₂=CHCl', s:() => vinyl(['H', 'H', 'H', 'Cl'], false, [3])}]
+},
+{
+  id:'ps', n:4, name:'Polystyrene', abbr:'PS', aka:'Styrofoam (foamed)', type:'addition', set:'Thermoplastic', code:'6',
+  tags:['addition','hydrocarbon','ring'],
+  mono:'Styrene (phenylethene)', ruF:'–[CH₂–CH(C₆H₅)]ₙ–', eq:'n CH₂=CH–C₆H₅ → –[CH₂–CH(C₆H₅)]ₙ–',
+  key:'Phenyl ring –C₆H₅ hanging off the chain',
+  cue:'One H of PE swapped for a whole benzene ring. The ring is a SIDE group, not part of the backbone.',
+  objects:['foam cups','packing peanuts','CD / DVD cases','disposable cutlery'],
+  mnem:'Styrene → Styrofoam: picture a hexagon-shaped foam cup dangling from every second carbon.',
+  confused:[{id:'pet', tip:'PET’s benzene ring sits IN the backbone; PS’s ring hangs off the side.'},{id:'bakelite', tip:'Bakelite’s rings carry –OH and are linked by CH₂ bridges into a network.'}],
+  ru:() => vinyl(['H', 'H', 'H', 'Ph'], true, [3]), monos:[{name:'Styrene (phenylethene)', f:'CH₂=CH–C₆H₅', s:() => vinyl(['H', 'H', 'H', 'Ph'], false, [3])}]
+},
+{
+  id:'ptfe', n:5, name:'Polytetrafluoroethylene', abbr:'PTFE', aka:'Teflon', type:'addition', set:'Thermoplastic', code:'',
+  tags:['addition','halogen'],
+  mono:'Tetrafluoroethene', ruF:'–[CF₂–CF₂]ₙ–', eq:'n CF₂=CF₂ → –[CF₂–CF₂]ₙ–',
+  key:'Fluorine on all four positions — no H at all',
+  cue:'Take PE and replace EVERY H with F. Very strong C–F bonds → slippery, unreactive.',
+  objects:['non-stick frying pans','plumber’s thread-seal tape','Gore-Tex membranes'],
+  mnem:'“Tetra-Fluoro” = Teflon in Full F-armour: four Fs per carbon pair, so nothing can stick to it.',
+  confused:[{id:'pe', tip:'Same skeleton — PE has H where PTFE has F.'},{id:'pvc', tip:'PVC has only one halogen (Cl) per unit.'}],
+  ru:() => vinyl(['F', 'F', 'F', 'F'], true, [0, 1, 2, 3]), monos:[{name:'Tetrafluoroethene', f:'CF₂=CF₂', s:() => vinyl(['F', 'F', 'F', 'F'], false, [0, 1, 2, 3])}]
+},
+{
+  id:'pmma', n:6, name:'Polymethyl methacrylate', abbr:'PMMA', aka:'Acrylic · Perspex · Plexiglas', type:'addition', set:'Thermoplastic', code:'',
+  tags:['addition','oxygen'],
+  mono:'Methyl methacrylate', ruF:'–[CH₂–C(CH₃)(COOCH₃)]ₙ–', eq:'n CH₂=C(CH₃)COOCH₃ → –[CH₂–C(CH₃)(COOCH₃)]ₙ–',
+  key:'–CH₃ AND ester –COOCH₃ on the same carbon',
+  cue:'The bulky methyl ester attaches through its C=O carbon: chain–C(=O)–O–CH₃. Same carbon also carries a CH₃.',
+  objects:['Perspex / Plexiglas sheets','aquarium windows','car tail-lights','sneeze guards'],
+  mnem:'Methyl METHacrylate = two “meth”s → two CH₃ groups: one on the chain, one at the tail of the ester. Clear as glass → “acrylic glass”.',
+  confused:[{id:'pvac', tip:'Ester is flipped! PMMA: chain–C(=O)–O–CH₃. PVAc: chain–O–C(=O)–CH₃.'},{id:'pan', tip:'Both are called “acrylic”: PMMA = acrylic GLASS, PAN = acrylic FIBRE.'}],
+  ru:() => vinyl(['H', 'H', 'CH3', 'COOCH3'], true, [2, 3]), monos:[{name:'Methyl methacrylate', f:'CH₂=C(CH₃)COOCH₃', s:() => vinyl(['H', 'H', 'CH3', 'COOCH3'], false, [2, 3])}]
+},
+{
+  id:'pan', n:7, name:'Polyacrylonitrile', abbr:'PAN', aka:'Orlon · acrylic fibre', type:'addition', set:'Thermoplastic', code:'',
+  tags:['addition','nitrogen'],
+  mono:'Acrylonitrile (propenenitrile)', ruF:'–[CH₂–CH(CN)]ₙ–', eq:'n CH₂=CH–CN → –[CH₂–CH(CN)]ₙ–',
+  key:'Nitrile –C≡N (triple bond to N)',
+  cue:'One H of PE swapped for a cyano group. Acrylo-NITRILE → look for the N at the end of a triple bond.',
+  objects:['acrylic sweaters & blankets','faux fur','carbon-fibre precursor'],
+  mnem:'Orlon is “wool-like”: picture a sweater knitted from triple-stranded C≡N yarn.',
+  confused:[{id:'pmma', tip:'Also called “acrylic”, but PMMA has an ester, not a nitrile.'},{id:'nylon6', tip:'Nylon’s N is an amide –CONH– IN the backbone; PAN’s N is in a side –C≡N.'}],
+  ru:() => vinyl(['H', 'H', 'H', 'CN'], true, [3]), monos:[{name:'Acrylonitrile', f:'CH₂=CH–C≡N', s:() => vinyl(['H', 'H', 'H', 'CN'], false, [3])}]
+},
+{
+  id:'pva', n:8, name:'Polyvinyl alcohol', abbr:'PVA', aka:'PVOH', type:'addition', set:'Thermoplastic', code:'',
+  tags:['addition','oxygen'],
+  mono:'Vinyl alcohol (via hydrolysis of PVAc)', ruF:'–[CH₂–CH(OH)]ₙ–', eq:'PVAc + n H₂O → –[CH₂–CH(OH)]ₙ– + n CH₃COOH',
+  key:'Hydroxyl –OH on every other carbon',
+  cue:'Lots of –OH → hydrogen-bonds with water → PVA dissolves in water. With borax it cross-links into slime.',
+  objects:['dissolvable laundry-pod film','water-soluble packaging','lubricating eye drops'],
+  mnem:'PVA = Polyvinyl ALCOHOL → OH. Alcohol mixes with water, so the laundry-pod film disappears in the wash.',
+  confused:[{id:'pvac', tip:'PVAc = PVA + “c” for aCetate: –O–CO–CH₃ instead of –OH.'},{id:'pvc', tip:'PVC has –Cl, not –OH.'}],
+  ru:() => vinyl(['H', 'H', 'H', 'OH'], true, [3]),
+  monos:[{name:'Vinyl alcohol', f:'CH₂=CH–OH', note:'Unstable on its own (turns into ethanal) — real PVA is made by hydrolysing PVAc.', s:() => vinyl(['H', 'H', 'H', 'OH'], false, [3])}]
+},
+{
+  id:'pvac', n:9, name:'Polyvinyl acetate', abbr:'PVAc', aka:'white wood glue', type:'addition', set:'Thermoplastic', code:'',
+  tags:['addition','oxygen'],
+  mono:'Vinyl acetate (ethenyl ethanoate)', ruF:'–[CH₂–CH(OCOCH₃)]ₙ–', eq:'n CH₂=CH–OCOCH₃ → –[CH₂–CH(OCOCH₃)]ₙ–',
+  key:'Acetate ester –O–C(=O)–CH₃, attached through O',
+  cue:'The backbone carbon bonds to an O, then C=O, then CH₃ — the acetic-acid (vinegar) group.',
+  objects:['white wood glue','chewing-gum base','emulsion paints'],
+  mnem:'The extra “c” = aCetate = vinegar’s acid bolted onto PVA’s oxygen. (Most “PVA glue” in shops is really PVAc!)',
+  confused:[{id:'pva', tip:'Hydrolyse PVAc and the acetate becomes –OH → PVA.'},{id:'pmma', tip:'PMMA’s ester is reversed: chain–C(=O)–O–CH₃.'}],
+  ru:() => vinyl(['H', 'H', 'H', 'OCOCH3'], true, [3]), monos:[{name:'Vinyl acetate', f:'CH₂=CH–OCOCH₃', s:() => vinyl(['H', 'H', 'H', 'OCOCH3'], false, [3])}]
+},
+{
+  id:'pet', n:10, name:'Polyethylene terephthalate', abbr:'PET', aka:'polyester · Terylene · Dacron', type:'condensation', set:'Thermoplastic', code:'1',
+  tags:['condensation','oxygen','ring'],
+  mono:'Ethane-1,2-diol + terephthalic acid', ruF:'–[O–CH₂–CH₂–O–CO–C₆H₄–CO]ₙ–',
+  eq:'n HO–CH₂CH₂–OH + n HOOC–C₆H₄–COOH → PET + 2n H₂O',
+  key:'Ester links –COO– with a benzene ring IN the backbone',
+  cue:'A diol + a diacid: every –OH meets a –COOH to form an ester, releasing H₂O. Ring is para (1,4) linked.',
+  objects:['drink bottles','polyester clothing','fleece jackets','food trays'],
+  mnem:'PET = Polyester of Ethylene glycol + Terephthalic acid. The ring is a bead threaded ON the necklace, with ester clasps either side.',
+  confused:[{id:'ps', tip:'PS’s ring hangs off the side; PET’s ring is part of the chain.'},{id:'nylon66', tip:'Same “A + B” pattern, but nylon links are amide –CONH–, PET’s are ester –COO–.'}],
+  ru:() => chainBrackets(chain(S(), [
+      {id:'g1', ghost:true}, {id:'o1', label:'O', hl:true}, {id:'m1', label:'CH2'}, {id:'m2', label:'CH2'}, {id:'o2', label:'O', hl:true},
+      {id:'c1', label:'C', hl:true, up:CO}, {id:'r', ring:true}, {id:'c2', label:'C', hl:true, up:CO}, {id:'g2', ghost:true}]), 'g1', 'o1', 'c2', 'g2'),
+  monos:[
+    {name:'Ethane-1,2-diol (ethylene glycol)', f:'HO–CH₂CH₂–OH', s:() => chain(S(), [{id:'a', label:'HO', hl:true}, {id:'b', label:'CH2'}, {id:'c', label:'CH2'}, {id:'d', label:'OH', hl:true}])},
+    {name:'Terephthalic acid (benzene-1,4-dicarboxylic acid)', f:'HOOC–C₆H₄–COOH', s:() => chain(S(), [{id:'a', label:'HO', hl:true}, {id:'b', label:'C', hl:true, up:CO}, {id:'r', ring:true}, {id:'c', label:'C', hl:true, up:CO}, {id:'d', label:'OH', hl:true}])}
+  ]
+},
+{
+  id:'nylon6', n:11, name:'Nylon 6', abbr:'PA 6', aka:'polycaprolactam · Perlon', type:'condensation', set:'Thermoplastic', code:'',
+  tags:['condensation','nitrogen'],
+  mono:'Caprolactam', ruF:'–[NH–(CH₂)₅–CO]ₙ–',
+  eq:'n caprolactam → –[NH–(CH₂)₅–CO]ₙ– (ring-opening; a polyamide)',
+  key:'Amide –CONH– · ONE monomer with 6 carbons',
+  cue:'The caprolactam ring (6 C + 1 N) opens and links head-to-tail. Each repeat: NH + 5 CH₂ + C=O → 6 carbons.',
+  objects:['toothbrush bristles','fishing line','tyre cord'],
+  mnem:'ONE number → ONE monomer. The “6” = six carbons in caprolactam’s ring — pop the ring and chain the pieces.',
+  confused:[{id:'nylon66', tip:'Nylon 6,6 has TWO monomers (diamine + diacid) → two numbers.'},{id:'pan', tip:'PAN’s N is in a side –C≡N, not an amide in the backbone.'}],
+  objAvoid:['nylon66'],
+  ru:() => chainBrackets(chain(S(), [{id:'g1', ghost:true}, {id:'n', label:'N', hl:true, down:NH}, {id:'m', label:'(CH2)5'}, {id:'c', label:'C', hl:true, up:CO}, {id:'g2', ghost:true}]), 'g1', 'n', 'c', 'g2'),
+  monos:[{name:'Caprolactam', f:'(CH₂)₅C(=O)NH ring — each corner = CH₂', s:caprolactam}]
+},
+{
+  id:'nylon66', n:12, name:'Nylon 6,6', abbr:'PA 6,6', aka:'polyhexamethylene adipamide', type:'condensation', set:'Thermoplastic', code:'',
+  tags:['condensation','nitrogen'],
+  mono:'Hexane-1,6-diamine + adipic acid', ruF:'–[NH–(CH₂)₆–NH–CO–(CH₂)₄–CO]ₙ–',
+  eq:'n H₂N(CH₂)₆NH₂ + n HOOC(CH₂)₄COOH → nylon 6,6 + 2n H₂O',
+  key:'Amide –CONH– · TWO monomers, 6 carbons each',
+  cue:'A diamine and a diacid alternate. Each –NH₂ + –COOH join as an amide and release H₂O.',
+  objects:['carpets','car airbags & seat belts','parachutes'],
+  mnem:'6,6 = two numbers → two monomers, each with six carbons: hexane-1,6-DIAMINE + hexane-DIOIC (adipic) acid. Acid side: 4 CH₂ + 2 C=O = 6 C.',
+  confused:[{id:'nylon6', tip:'Nylon 6 comes from ONE monomer (caprolactam).'},{id:'pet', tip:'PET is a polyester (–COO–) not a polyamide (–CONH–).'}],
+  objAvoid:['nylon6'],
+  ru:() => chainBrackets(chain(S(), [{id:'g1', ghost:true}, {id:'n1', label:'N', hl:true, down:NH}, {id:'m1', label:'(CH2)6'}, {id:'n2', label:'N', hl:true, down:NH},
+      {id:'c1', label:'C', hl:true, up:CO}, {id:'m2', label:'(CH2)4'}, {id:'c2', label:'C', hl:true, up:CO}, {id:'g2', ghost:true}]), 'g1', 'n1', 'c2', 'g2'),
+  monos:[
+    {name:'Hexane-1,6-diamine', f:'H₂N–(CH₂)₆–NH₂', s:() => chain(S(), [{id:'a', label:'H2N', hl:true}, {id:'b', label:'(CH2)6'}, {id:'c', label:'NH2', hl:true}])},
+    {name:'Adipic acid (hexanedioic acid)', f:'HOOC–(CH₂)₄–COOH', s:() => chain(S(), [{id:'a', label:'HO', hl:true}, {id:'b', label:'C', hl:true, up:CO}, {id:'m', label:'(CH2)4'}, {id:'c', label:'C', hl:true, up:CO}, {id:'d', label:'OH', hl:true}])}
+  ]
+},
+{
+  id:'bakelite', n:13, name:'Bakelite', abbr:'PF', aka:'phenol-formaldehyde resin', type:'condensation', set:'Thermoset', code:'',
+  tags:['condensation','oxygen','ring','thermoset'],
+  mono:'Phenol + formaldehyde (methanal)', ruF:'Network: phenol rings joined by –CH₂– bridges',
+  eq:'C₆H₅OH + HCHO → cross-linked network + H₂O',
+  key:'Phenol rings (–OH) linked by –CH₂– bridges',
+  cue:'Formaldehyde becomes the CH₂ bridges, linking rings at the ortho and para positions (2, 4, 6) → rigid 3-D network.',
+  objects:['electrical plugs & switches','saucepan handles','vintage telephones','billiard balls'],
+  mnem:'“Bake” it once and it’s set forever (thermoset). Phenol rings hold hands through CH₂ arms.',
+  confused:[{id:'mf', tip:'Both use formaldehyde → CH₂ bridges. Bakelite: benzene + OH. Melamine: triazine ring rich in N.'},{id:'ps', tip:'PS has plain rings hanging off a linear chain — no OH, no network.'}],
+  ru:bakelite, ruNote:'Network fragment (cross-linked)',
+  monos:[{name:'Phenol', f:'C₆H₅OH', s:phenol}, {name:'Formaldehyde (methanal)', f:'HCHO', s:formaldehyde}]
+},
+{
+  id:'mf', n:14, name:'Melamine-formaldehyde', abbr:'MF', aka:'melamine resin · Formica', type:'condensation', set:'Thermoset', code:'',
+  tags:['condensation','nitrogen','ring','thermoset'],
+  mono:'Melamine + formaldehyde (methanal)', ruF:'Network: triazine rings joined by –NH–CH₂– bridges',
+  eq:'C₃H₆N₆ + HCHO → cross-linked network + H₂O',
+  key:'Triazine ring (C₃N₃) + –NH–CH₂– bridges',
+  cue:'Melamine = a 6-ring of alternating C and N with three –NH₂ arms. Formaldehyde links the NH’s with CH₂ → thermoset network.',
+  objects:['melamine plates & bowls','laminate worktops','whiteboard surfaces','“magic eraser” foam'],
+  mnem:'MelAMINE = lots of AMINEs: a nitrogen-rich ring with three NH arms reaching out like a fidget spinner.',
+  confused:[{id:'bakelite', tip:'Bakelite uses phenol (benzene ring + OH) instead of an N-rich triazine ring.'},{id:'nylon66', tip:'Nylon also has N–H, but in linear amide links — no ring, no network.'}],
+  ru:mfNetwork, ruNote:'Network fragment (cross-linked)',
+  monos:[{name:'Melamine', f:'C₃N₃(NH₂)₃', s:melamine}, {name:'Formaldehyde (methanal)', f:'HCHO', s:formaldehyde}]
+}
+];
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+
+const FILTERS = [
+  ['all', 'All 14'], ['addition', 'Addition'], ['condensation', 'Condensation'], ['hydrocarbon', 'C & H only'],
+  ['halogen', 'Halogen (Cl, F)'], ['oxygen', 'Oxygen groups'], ['nitrogen', 'Nitrogen groups'], ['ring', 'Has a ring'], ['thermoset', 'Thermoset']
+];
+
+/* ---------- SVG caches ---------- */
+const cache = {};
+const ruSVG = p => cache[p.id + ':ru'] || (cache[p.id + ':ru'] = render(p.ru(), `${p.name} repeating unit: ${p.ruF}`));
+const monoSVG = (p, i) => cache[p.id + ':m' + i] || (cache[p.id + ':m' + i] = render(p.monos[i].s(), `${p.monos[i].name}: ${p.monos[i].f}`));
+
+function structInner(p, view){
+  if (view === 'ru'){
+    return `<figure class="fig">${ruSVG(p)}${p.ruNote ? `<figcaption>${p.ruNote}</figcaption>` : ''}</figure>`;
+  }
+  return p.monos.map((m, i) => `${i ? '<span class="plus" aria-hidden="true">+</span>' : ''}<figure class="fig">${monoSVG(p, i)}<figcaption><b>${m.name}</b><br>${m.f}${m.note ? `<span class="note">⚠ ${m.note}</span>` : ''}</figcaption></figure>`).join('');
+}
+function structBox(p, view = 'ru', zoomable = true){
+  return `<div class="sx" data-pid="${p.id}" data-view="${view}"><div class="sx-scroll"><div class="sx-row">${structInner(p, view)}</div></div>` +
+    (zoomable ? `<button class="zoom-btn" type="button" data-zoom aria-label="Enlarge structure"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>` : '') +
+    `<span class="swipe-hint">← swipe to see all →</span></div>`;
+}
+
+/* =========================================================
+   3. Storage
+   ========================================================= */
+const KEY = 'polymer14:v1';
+function defaults(){ return {status:{}, quiz:{answered:0, correct:0, best:null, runs:0, per:{}}, recall:{mode:'s2n', deck:'all'}, theme:'system', quizCfg:null}; }
+function load(){
+  const d = defaults();
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if (raw && typeof raw === 'object'){
+      return {...d, ...raw, quiz:{...d.quiz, ...(raw.quiz || {})}, recall:{...d.recall, ...(raw.recall || {})}, status:raw.status || {}};
+    }
+  } catch (e) {}
+  return d;
+}
+let store = load();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+const ST_LABEL = {mastered:'Mastered', reviewing:'Reviewing', forgot:'Forgot'};
+const stChip = id => { const s = store.status[id]; return `<span class="st ${s || ''}">${s ? ST_LABEL[s] : 'New'}</span>`; };
+
+/* =========================================================
+   4. Helpers
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function toast(msg){
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
+  document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
+}
+function checkOverflow(root = document){
+  $$('.sx', root).forEach(sx => { const sc = $('.sx-scroll', sx); if (sc) sx.classList.toggle('over', sc.scrollWidth > sc.clientWidth + 2); });
+}
+let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => checkOverflow(), 120); });
+
+/* =========================================================
+   5. Study deck
+   ========================================================= */
+function memoryHTML(p, compact = false){
+  return `<section class="mem" aria-label="Memory trick">
+    <h3 class="mem-h">🧠 Memory trick</h3>
+    <div class="cue c-key"><span class="cue-ic">⌬</span><div><b>Key functional group</b><p class="k">${p.key}</p><p class="sub">${p.cue}</p></div></div>
+    ${compact ? '' : `<div class="cue"><span class="cue-ic">🏠</span><div><b>Everyday objects</b><p>${p.objects.join(' · ')}</p></div></div>`}
+    <div class="cue"><span class="cue-ic">💡</span><div><b>Mnemonic</b><p>${p.mnem}</p></div></div>
+    ${!compact && p.extra === 'ldpe' ? peSchematic() : ''}
+    ${compact ? '' : `<div class="cue c-warn"><span class="cue-ic">⚠️</span><div><b>Commonly confused with</b><ul>${p.confused.map(c => `<li><button class="jump" type="button" data-jump="${c.id}">${byId[c.id].abbr === byId[c.id].name ? byId[c.id].name : byId[c.id].abbr}</button>${c.tip}</li>`).join('')}</ul></div></div>`}
+  </section>`;
+}
+function cardHTML(p){
+  const multi = p.monos.length > 1;
+  return `<article class="card" id="card-${p.id}" data-id="${p.id}">
+    <header class="card-h">
+      <span class="num">${p.n}</span>
+      <div class="ttl"><h2>${p.name}</h2><p>${p.abbr === p.name ? '' : `<b>${p.abbr}</b> · `}${p.aka}</p></div>
+      <span data-stslot>${stChip(p.id)}</span>
+    </header>
+    <div class="badges"><span class="badge ${p.type}">${cap(p.type)}</span><span class="badge">${p.set}</span>${p.code ? `<span class="badge">♻ Code ${p.code}</span>` : ''}</div>
+    <div class="seg" role="group" aria-label="Structure view">
+      <button type="button" data-setview="ru" aria-pressed="true">Repeating unit</button>
+      <button type="button" data-setview="mono" aria-pressed="false">Monomer${multi ? 's' : ''}</button>
+    </div>
+    ${structBox(p, 'ru')}
+    <p class="eq" data-eq>${p.ruF}</p>
+    ${memoryHTML(p)}
+  </article>`;
+}
+const study = {q:'', f:'all'};
+function initStudy(){
+  $('#grid').innerHTML = P.map(cardHTML).join('');
+  $('#chips').innerHTML = FILTERS.map(([k, l]) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === 'all'}">${l}</button>`).join('');
+  $('#q').addEventListener('input', e => { study.q = e.target.value; $('#qClear').hidden = !study.q; applyFilter(); });
+  $('#qClear').addEventListener('click', () => { $('#q').value = ''; study.q = ''; $('#qClear').hidden = true; applyFilter(); $('#q').focus(); });
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('[data-filter]'); if (!b) return;
+    study.f = b.dataset.filter;
+    $$('#chips .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    applyFilter();
+  });
+  applyFilter();
+}
+function norm(t){ return t.toLowerCase().replace(/[\s\-–,()·]/g, ''); }
+function applyFilter(){
+  const q = norm(study.q); let n = 0;
+  P.forEach(p => {
+    const hay = norm([p.name, p.abbr, p.aka, p.mono, p.key, ...p.objects].join(' '));
+    const ok = (study.f === 'all' || p.tags.includes(study.f)) && (!q || hay.includes(q));
+    $('#card-' + p.id).hidden = !ok; if (ok) n++;
+  });
+  $('#empty').hidden = n > 0;
+  $('#count').textContent = `${n} of 14 polymers`;
+  checkOverflow($('#grid'));
+}
+function setCardView(card, view){
+  const p = byId[card.dataset.id];
+  $$('[data-setview]', card).forEach(b => b.setAttribute('aria-pressed', b.dataset.setview === view));
+  const sx = $('.sx', card);
+  sx.dataset.view = view;
+  $('.sx-row', sx).innerHTML = structInner(p, view);
+  $('[data-eq]', card).innerHTML = view === 'ru' ? p.ruF : `${p.eq}<small>${p.type === 'addition' ? 'Addition: the C=C opens up and units join — nothing is lost.' : p.id === 'nylon6' ? 'Ring-opening polyamide (also made by condensing 6-aminohexanoic acid, losing H₂O).' : 'Condensation: each new link releases a small molecule (H₂O).'}</small>`;
+  checkOverflow(card);
+}
+function refreshStatusChips(){
+  $$('#grid .card').forEach(c => { $('[data-stslot]', c).innerHTML = stChip(c.dataset.id); });
+}
+function jumpTo(id){
+  if (route() !== 'study') go('study');
+  const card = $('#card-' + id);
+  if (card.hidden){ study.q = ''; study.f = 'all'; $('#q').value = ''; $('#qClear').hidden = true; $$('#chips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === 'all')); applyFilter(); }
+  if (zoomDlg.open) zoomDlg.close();
+  setTimeout(() => {
+    card.scrollIntoView({behavior:'smooth', block:'start'});
+    card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1600);
+  }, 60);
+}
+
+/* =========================================================
+   6. Zoom dialog
+   ========================================================= */
+const zoomDlg = $('#zoom'), zoomBody = $('#zoomBody'), zoomRange = $('#zoomRange');
+function openZoom(sx){
+  const p = byId[sx.dataset.pid], view = sx.dataset.view;
+  $('#zoomTitle').textContent = `${p.name} — ${view === 'ru' ? 'repeating unit' : 'monomer' + (p.monos.length > 1 ? 's' : '')}`;
+  zoomBody.innerHTML = `<div class="sx-row">${structInner(p, view)}</div>`;
+  const widths = $$('.chem', zoomBody).map(s => parseFloat(s.getAttribute('width')));
+  const fit = (Math.min(window.innerWidth, 1000) - 50) / Math.max(...widths);
+  setZoom(Math.max(.8, Math.min(2.2, fit)));
+  if (typeof zoomDlg.showModal === 'function') zoomDlg.showModal(); else zoomDlg.setAttribute('open', '');
+}
+function setZoom(z){
+  z = Math.max(+zoomRange.min, Math.min(+zoomRange.max, z));
+  zoomRange.value = z; zoomBody.style.setProperty('--z', z);
+}
+zoomRange.addEventListener('input', () => setZoom(+zoomRange.value));
+zoomDlg.addEventListener('click', e => {
+  if (e.target === zoomDlg || e.target.closest('[data-close]')) zoomDlg.close();
+  const zb = e.target.closest('[data-z]'); if (zb) setZoom(+zoomRange.value + (+zb.dataset.z) * .3);
+});
+
+/* =========================================================
+   7. Active recall
+   ========================================================= */
+const R = {queue:[], i:0, revealed:false, hint:false, tally:{mastered:0, reviewing:0, forgot:0}, built:false};
+function buildQueue(){
+  const deck = store.recall.deck, pri = s => s === 'forgot' ? 0 : !s ? 1 : s === 'reviewing' ? 2 : 3;
+  let list = P.filter(p => deck === 'all' || (deck === 'due' && store.status[p.id] !== 'mastered') || (deck === 'forgot' && store.status[p.id] === 'forgot'));
+  list = shuffle(list).sort((a, b) => pri(store.status[a.id]) - pri(store.status[b.id]));
+  R.queue = list.map(p => p.id); R.i = 0; R.revealed = false; R.hint = false; R.tally = {mastered:0, reviewing:0, forgot:0}; R.built = true;
+}
+function meterHTML(){
+  const c = {mastered:0, reviewing:0, forgot:0};
+  P.forEach(p => { const s = store.status[p.id]; if (s) c[s]++; });
+  const pct = v => (v / P.length * 100).toFixed(2) + '%';
+  return `<div class="meter" role="img" aria-label="${c.mastered} mastered, ${c.reviewing} reviewing, ${c.forgot} forgot of 14"><i class="m" style="width:${pct(c.mastered)}"></i><i class="r" style="width:${pct(c.reviewing)}"></i><i class="f" style="width:${pct(c.forgot)}"></i></div>
+    <div class="meter-legend"><span class="m">${c.mastered} mastered</span><span class="r">${c.reviewing} reviewing</span><span class="f">${c.forgot} forgot</span><span>${14 - c.mastered - c.reviewing - c.forgot} new</span></div>`;
+}
+function renderRecall(){
+  if (!R.built) buildQueue();
+  const v = $('#view-recall'), mode = store.recall.mode;
+  v.innerHTML = `<div class="recall-wrap">
+    <div class="view-head"><h1>Active recall</h1><p>Picture the answer in your head first, then reveal and rate yourself honestly.</p></div>
+    <div class="panel opts-row">
+      <div><span class="lbl-sm">Prompt</span>
+        <div class="seg" role="group" aria-label="Recall direction">
+          <button type="button" data-rmode="s2n" aria-pressed="${mode === 's2n'}">Structure → Name</button>
+          <button type="button" data-rmode="n2s" aria-pressed="${mode === 'n2s'}">Name → Structure</button>
+        </div></div>
+      <div><span class="lbl-sm">Deck</span>
+        <div class="seg3" role="group" aria-label="Which cards">
+          <button type="button" data-rdeck="all" aria-pressed="${store.recall.deck === 'all'}">All 14</button>
+          <button type="button" data-rdeck="due" aria-pressed="${store.recall.deck === 'due'}">Not mastered</button>
+          <button type="button" data-rdeck="forgot" aria-pressed="${store.recall.deck === 'forgot'}">Forgot only</button>
+        </div></div>
+      <div>${meterHTML()}</div>
+    </div>
+    <div class="panel" id="rcStage"></div>
+  </div>`;
+  renderRecallCard();
+}
+function renderRecallCard(){
+  const st = $('#rcStage'); if (!st) return;
+  if (!R.queue.length){
+    st.innerHTML = `<div class="rc-card" style="text-align:center"><h2>Nothing in this deck 🎉</h2><p class="score-sub">No cards match this deck. Choose “All 14” to keep practising.</p></div>`;
+    return;
+  }
+  if (R.i >= R.queue.length){
+    const t = R.tally;
+    st.innerHTML = `<div class="rc-card" style="text-align:center">
+      <h2>Round complete!</h2>
+      <p class="score-sub">${t.mastered} mastered · ${t.reviewing} reviewing · ${t.forgot} forgot</p>
+      <button class="btn primary block" type="button" data-rrestart>Start a new round</button>
+    </div>`;
+    return;
+  }
+  const p = byId[R.queue[R.i]], mode = store.recall.mode;
+  const head = `<div class="rc-meta"><span>Card ${R.i + 1} / ${R.queue.length}</span>${stChip(p.id)}</div>`;
+  let prompt, answer;
+  if (mode === 's2n'){
+    prompt = `<p class="rc-q">Which polymer has this repeating unit?</p>${structBox(p, 'ru')}
+      ${R.hint ? `<div><p class="rc-q">Hint — monomer${p.monos.length > 1 ? 's' : ''}:</p>${structBox(p, 'mono')}</div>` : (!R.revealed ? `<button class="hint-btn" type="button" data-rhint>Need a hint? Show monomer</button>` : '')}`;
+    answer = `<div class="answer-name"><h2>${p.name}</h2><p>${p.abbr} · ${p.aka}</p></div>${memoryHTML(p, true)}`;
+  } else {
+    prompt = `<div class="rc-name"><p class="rc-q">Recall the repeating unit and its key group:</p><h2>${p.name}</h2><p>${p.abbr} · ${cap(p.type)} polymer</p></div>`;
+    answer = `${structBox(p, 'ru')}<p class="eq">${p.ruF}</p>${structBox(p, 'mono')}${memoryHTML(p, true)}`;
+  }
+  st.innerHTML = `<div class="rc-card">${head}${prompt}
+    ${R.revealed ? `<div class="answer">${answer}</div>
+      <div><span class="lbl-sm" style="text-align:center">How well did you know it?</span>
+      <div class="rate" role="group" aria-label="Rate your recall">
+        <button class="f" type="button" data-rate="forgot">Forgot<small>see again soon</small></button>
+        <button class="r" type="button" data-rate="reviewing">Reviewing<small>almost there</small></button>
+        <button class="m" type="button" data-rate="mastered">Mastered<small>knew it cold</small></button>
+      </div></div>
+      <p class="kbd-hint">Keys: 1 Forgot · 2 Reviewing · 3 Mastered</p>`
+    : `<button class="reveal" type="button" data-reveal>Tap to reveal<small>${mode === 's2n' ? 'name + memory trick' : 'structure + monomers + memory trick'}</small></button><p class="kbd-hint">Press Space to reveal</p>`}
+  </div>`;
+  checkOverflow(st);
+}
+function rate(s){
+  const id = R.queue[R.i]; store.status[id] = s; R.tally[s]++; save();
+  R.i++; R.revealed = false; R.hint = false;
+  refreshStatusChips(); renderRecall();
+  $('#rcStage').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* =========================================================
+   8. Quiz
+   ========================================================= */
+const QTYPES = {
+  struct:  {t:'Structure → Name', d:'Identify the polymer from its repeating unit diagram'},
+  mono:    {t:'Monomer → Polymer', d:'Which polymer do these starting monomers make?'},
+  group:   {t:'Name → Key group', d:'Pick the defining functional group'},
+  mononame:{t:'Name → Monomer', d:'Choose the correct starting monomer(s)'},
+  object:  {t:'Everyday object → Polymer', d:'Which plastic is it made of?'},
+  type:    {t:'Addition or Condensation?', d:'Classify how the polymer forms'}
+};
+const Q = {phase:'setup', types:new Set(['struct', 'mono', 'group', 'mononame']), len:10, list:[], i:0, score:0, answered:null, missed:[]};
+if (store.quizCfg){ try { Q.types = new Set(store.quizCfg.types.filter(t => QTYPES[t])); Q.len = store.quizCfg.len || 10; if (!Q.types.size) Q.types.add('struct'); } catch (e) {} }
+const polyOpt = x => x.abbr === x.name ? `${x.name}` : `${x.name}<small>${x.abbr}</small>`;
+function distractors(p, n, avoid = []){
+  const conf = shuffle(p.confused.map(c => byId[c.id]).filter(x => !avoid.includes(x.id)));
+  const rest = shuffle(P.filter(x => x !== p && !conf.includes(x) && !avoid.includes(x.id)));
+  return [...conf.slice(0, 2), ...rest].slice(0, n);
+}
+function makeQ(p, type){
+  const ans = {type, p, ans:p.id};
+  const polys = avoid => shuffle([p, ...distractors(p, 3, avoid)]);
+  switch (type){
+    case 'struct': return {...ans, prompt:`<p class="q-text">Which polymer has this repeating unit?</p>${structBox(p, 'ru')}`, opts:polys().map(x => ({id:x.id, html:polyOpt(x)}))};
+    case 'mono': return {...ans, prompt:`<p class="q-text">Which polymer is made from ${p.monos.length > 1 ? 'these monomers' : 'this monomer'}?</p>${structBox(p, 'mono')}`, opts:polys().map(x => ({id:x.id, html:polyOpt(x)}))};
+    case 'group': return {...ans, prompt:`<p class="q-text">What is the key structural feature of <br><b>${p.name}</b> (${p.abbr})?</p>`, opts:polys().map(x => ({id:x.id, html:x.key}))};
+    case 'mononame': return {...ans, prompt:`<p class="q-text">Which monomer(s) make <br><b>${p.name}</b> (${p.abbr})?</p>`, opts:polys().map(x => ({id:x.id, html:x.mono}))};
+    case 'object': return {...ans, prompt:`<p class="q-text">Which polymer is used to make <br><b>${pick(p.objects)}</b>?</p>`, opts:polys(p.objAvoid || []).map(x => ({id:x.id, html:polyOpt(x)}))};
+    case 'type': return {...ans, ans:p.type, prompt:`<p class="q-text">Is <b>${p.name}</b> (${p.abbr}) an addition or a condensation polymer?</p>`, opts:[{id:'addition', html:'Addition<small>C=C opens, nothing lost</small>'}, {id:'condensation', html:'Condensation<small>small molecule (H₂O) released</small>'}]};
+  }
+}
+function startQuiz(){
+  const types = [...Q.types]; const list = [];
+  let pool = [];
+  for (let i = 0; i < Q.len; i++){
+    if (!pool.length) pool = shuffle(P);
+    list.push(makeQ(pool.pop(), types[i % types.length]));
+  }
+  Q.list = shuffle(list); Q.i = 0; Q.score = 0; Q.answered = null; Q.missed = []; Q.phase = 'q';
+  store.quizCfg = {types, len:Q.len}; save();
+  renderQuiz();
+}
+function renderQuiz(){
+  const v = $('#view-quiz');
+  if (Q.phase === 'setup'){
+    const qs = store.quiz;
+    v.innerHTML = `<div class="quiz-wrap">
+      <div class="view-head"><h1>Quick quiz</h1><p>Multiple choice with an instant explanation after every answer.</p></div>
+      <div class="panel opts-row">
+        <span class="lbl-sm">Question types</span>
+        <div class="tgl-list">${Object.entries(QTYPES).map(([k, o]) => `<button class="tgl" type="button" data-qtype="${k}" aria-pressed="${Q.types.has(k)}"><span class="box">✓</span><span><span class="t">${o.t}</span><span class="d">${o.d}</span></span></button>`).join('')}</div>
+        <span class="lbl-sm" style="margin-top:6px">Number of questions</span>
+        <div class="seg3" role="group" aria-label="Quiz length">${[10, 14, 20].map(n => `<button type="button" data-qlen="${n}" aria-pressed="${Q.len === n}">${n}</button>`).join('')}</div>
+        <button class="btn primary block" type="button" data-qstart ${Q.types.size ? '' : 'disabled'} style="margin-top:6px">Start quiz</button>
+      </div>
+      ${qs.runs ? `<p class="score-sub">Best score: <b>${qs.best}%</b> · ${qs.runs} quiz${qs.runs > 1 ? 'zes' : ''} taken · lifetime accuracy ${Math.round(qs.correct / Math.max(1, qs.answered) * 100)}%</p>` : ''}
+    </div>`;
+    return;
+  }
+  if (Q.phase === 'end'){
+    const pct = Math.round(Q.score / Q.list.length * 100);
+    const missed = [...new Set(Q.missed)];
+    v.innerHTML = `<div class="quiz-wrap"><div class="panel opts-row" style="text-align:center">
+      <p class="lbl-sm">Your score</p>
+      <p class="score-big">${pct}%</p>
+      <p class="score-sub">${Q.score} / ${Q.list.length} correct${store.quiz.best === pct ? ' · 🏆 personal best!' : ` · best ${store.quiz.best}%`}</p>
+      ${missed.length ? `<p class="lbl-sm" style="margin-top:8px">Review these</p><div class="missed-list">${missed.map(id => `<button class="jump" type="button" data-jump="${id}">${byId[id].abbr === byId[id].name ? byId[id].name : byId[id].abbr}</button>`).join('')}</div>` : '<p>Flawless — every answer correct! 🎉</p>'}
+      <button class="btn primary block" type="button" data-qstart>Try again</button>
+      <button class="btn block" type="button" data-qsetup>Change settings</button>
+    </div></div>`;
+    return;
+  }
+  const q = Q.list[Q.i], done = Q.answered !== null;
+  const prog = ((Q.i + (done ? 1 : 0)) / Q.list.length * 100).toFixed(1);
+  let explain = '';
+  if (done){
+    const ok = Q.answered === q.ans, p = q.p;
+    const chosen = byId[Q.answered];
+    const conf = chosen && chosen !== p ? p.confused.find(c => c.id === chosen.id) : null;
+    explain = `<div class="explain ${ok ? 'ok' : 'no'}" id="qExplain" aria-live="polite">
+      <h3>${ok ? '✓ Correct!' : `✗ Not quite — it’s ${q.type === 'type' ? cap(p.type) : p.name}`}</h3>
+      ${structBox(p, q.type === 'mono' ? 'ru' : (q.type === 'mononame' ? 'mono' : 'ru'))}
+      <p><b>${p.name} (${p.abbr})</b> — ${p.key}. ${p.cue}</p>
+      <p>💡 ${p.mnem}</p>
+      ${!ok && chosen && chosen !== p ? `<p class="vs">You picked <b>${chosen.name}</b>: ${chosen.key}.${conf ? ` <br>⚠️ ${conf.tip}` : ''}</p>` : ''}
+    </div>
+    <div class="next-bar"><button class="btn primary block" type="button" data-qnext>${Q.i + 1 < Q.list.length ? 'Next question →' : 'See results'}</button></div>`;
+  }
+  v.innerHTML = `<div class="quiz-wrap">
+    <div class="q-top"><span class="sc">${Q.i + 1} / ${Q.list.length}</span><div class="meter"><i class="m" style="width:${prog}%"></i></div><span class="sc">★ ${Q.score}</span></div>
+    <div class="panel opts-row">
+      <span class="q-tag">${QTYPES[q.type].t}</span>
+      ${q.prompt}
+      <div class="opts" role="group" aria-label="Answer options">${q.opts.map((o, i) => {
+        let cls = '';
+        if (done){ if (o.id === q.ans) cls = 'correct'; else if (o.id === Q.answered) cls = 'wrong'; }
+        return `<button class="opt ${cls}" type="button" data-ans="${o.id}" ${done ? 'disabled' : ''}><span class="k">${'ABCD'[i]}</span><span class="o">${o.html}</span></button>`;
+      }).join('')}</div>
+      ${!done ? '<p class="kbd-hint">Keys: A–D or 1–4</p>' : ''}
+    </div>
+    ${explain}
+  </div>`;
+  checkOverflow(v);
+  if (done) setTimeout(() => $('#qExplain') && $('#qExplain').scrollIntoView({behavior:'smooth', block:'nearest'}), 50);
+}
+function answer(id){
+  if (Q.answered !== null) return;
+  const q = Q.list[Q.i]; Q.answered = id;
+  const ok = id === q.ans;
+  if (ok) Q.score++; else Q.missed.push(q.p.id);
+  const per = store.quiz.per[q.p.id] || (store.quiz.per[q.p.id] = {c:0, w:0});
+  ok ? per.c++ : per.w++;
+  store.quiz.answered++; if (ok) store.quiz.correct++;
+  save(); renderQuiz();
+}
+function nextQ(){
+  if (Q.i + 1 < Q.list.length){ Q.i++; Q.answered = null; renderQuiz(); window.scrollTo({top:0, behavior:'smooth'}); return; }
+  const pct = Math.round(Q.score / Q.list.length * 100);
+  store.quiz.runs++; store.quiz.best = Math.max(store.quiz.best ?? 0, pct); save();
+  Q.phase = 'end'; renderQuiz(); window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* =========================================================
+   9. Progress
+   ========================================================= */
+function renderProgress(){
+  const c = {mastered:0, reviewing:0, forgot:0};
+  P.forEach(p => { const s = store.status[p.id]; if (s) c[s]++; });
+  const qs = store.quiz, acc = qs.answered ? Math.round(qs.correct / qs.answered * 100) + '%' : '—';
+  $('#view-progress').innerHTML = `
+    <div class="view-head"><h1>Your progress</h1><p>Saved automatically on this device.</p></div>
+    <div class="stats">
+      <div class="stat m"><b>${c.mastered}<small style="font-size:15px;color:var(--muted)"> / 14</small></b><span>Mastered</span></div>
+      <div class="stat r"><b>${c.reviewing}</b><span>Reviewing</span></div>
+      <div class="stat f"><b>${c.forgot}</b><span>Forgot</span></div>
+      <div class="stat"><b>${acc}</b><span>Quiz accuracy${qs.best != null ? ` · best ${qs.best}%` : ''}</span></div>
+    </div>
+    <div class="panel" style="margin-top:12px">${meterHTML()}</div>
+    <h2 class="section-t">All polymers</h2>
+    <div class="plist">${P.map(p => {
+      const per = qs.per[p.id], a = per ? `${per.c}/${per.c + per.w} quiz` : 'no quiz yet';
+      return `<button class="prow" type="button" data-jump="${p.id}"><span class="num">${p.n}</span><span class="nm"><b>${p.name}</b><small>${p.abbr} · ${p.key}</small></span><span class="acc">${a}</span>${stChip(p.id)}</button>`;
+    }).join('')}</div>
+    <h2 class="section-t">Reset</h2>
+    <div class="opts-row" style="max-width:420px">
+      <button class="btn block danger" type="button" data-reset="recall">Reset confidence ratings</button>
+      <button class="btn block danger" type="button" data-reset="quiz">Reset quiz statistics</button>
+    </div>`;
+}
+
+/* =========================================================
+   10. Theme
+   ========================================================= */
+const THEME_ICON = {
+  system:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+  light:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  dark:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
+};
+function applyTheme(){
+  const t = store.theme;
+  if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+  const b = $('#themeBtn'); b.innerHTML = THEME_ICON[t];
+  b.setAttribute('aria-label', `Theme: ${t}. Tap to change.`); b.title = `Theme: ${t}`;
+}
+$('#themeBtn').addEventListener('click', () => {
+  store.theme = {system:'light', light:'dark', dark:'system'}[store.theme] || 'system';
+  save(); applyTheme(); toast(`Theme: ${cap(store.theme)}`);
+});
+
+/* =========================================================
+   11. Router + global events
+   ========================================================= */
+const ROUTES = ['study', 'recall', 'quiz', 'progress'];
+const hashRoute = () => { const m = location.hash.match(/^#\/(\w+)/); return m && ROUTES.includes(m[1]) ? m[1] : 'study'; };
+let current = hashRoute();
+const route = () => current;
+// Works even where hash navigation is blocked (sandboxed iframes, data: URLs)
+function go(r){
+  current = r;
+  try { if (location.hash !== '#/' + r) history.pushState(null, '', '#/' + r); } catch (e) {}
+  onRoute();
+}
+let lastRoute = null;
+function onRoute(){
+  const r = route();
+  ROUTES.forEach(k => { $('#view-' + k).hidden = k !== r; });
+  $$('.nav a').forEach(a => a.dataset.route === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (r === 'recall') renderRecall();
+  if (r === 'quiz') renderQuiz();
+  if (r === 'progress') renderProgress();
+  if (r === 'study') { refreshStatusChips(); requestAnimationFrame(() => checkOverflow($('#grid'))); }
+  if (lastRoute && lastRoute !== r) window.scrollTo(0, 0);
+  lastRoute = r;
+  document.title = `${cap(r)} · Polymer 14`;
+}
+const syncFromHash = () => { current = hashRoute(); onRoute(); };
+window.addEventListener('hashchange', syncFromHash);
+window.addEventListener('popstate', syncFromHash);
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  let el;
+  if ((el = t.closest('a[data-route], a.brand'))){ e.preventDefault(); go(el.dataset.route || 'study'); return; }
+  if ((el = t.closest('[data-jump]'))){ e.preventDefault(); jumpTo(el.dataset.jump); return; }
+  if ((el = t.closest('[data-zoom]'))){ openZoom(el.closest('.sx')); return; }
+  if ((el = t.closest('[data-setview]'))){ setCardView(el.closest('.card'), el.dataset.setview); return; }
+  // recall
+  if ((el = t.closest('[data-rmode]'))){ store.recall.mode = el.dataset.rmode; save(); R.revealed = false; R.hint = false; renderRecall(); return; }
+  if ((el = t.closest('[data-rdeck]'))){ store.recall.deck = el.dataset.rdeck; save(); buildQueue(); renderRecall(); return; }
+  if (t.closest('[data-reveal]')){ R.revealed = true; renderRecallCard(); return; }
+  if (t.closest('[data-rhint]')){ R.hint = true; renderRecallCard(); return; }
+  if ((el = t.closest('[data-rate]'))){ rate(el.dataset.rate); return; }
+  if (t.closest('[data-rrestart]')){ buildQueue(); renderRecall(); return; }
+  // quiz
+  if ((el = t.closest('[data-qtype]'))){ const k = el.dataset.qtype; Q.types.has(k) ? Q.types.delete(k) : Q.types.add(k); renderQuiz(); return; }
+  if ((el = t.closest('[data-qlen]'))){ Q.len = +el.dataset.qlen; renderQuiz(); return; }
+  if (t.closest('[data-qstart]')){ startQuiz(); window.scrollTo({top:0}); return; }
+  if (t.closest('[data-qsetup]')){ Q.phase = 'setup'; renderQuiz(); return; }
+  if ((el = t.closest('[data-ans]'))){ answer(el.dataset.ans); return; }
+  if (t.closest('[data-qnext]')){ nextQ(); return; }
+  // progress
+  if ((el = t.closest('[data-reset]'))){
+    const what = el.dataset.reset;
+    if (!confirm(what === 'recall' ? 'Clear all Mastered / Reviewing / Forgot ratings?' : 'Clear all quiz statistics and best score?')) return;
+    if (what === 'recall'){ store.status = {}; R.built = false; } else store.quiz = defaults().quiz;
+    save(); refreshStatusChips(); renderProgress(); toast('Progress reset');
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey || zoomDlg.open) return;
+  const r = route();
+  if (r === 'recall' && $('#rcStage')){
+    if ((e.key === ' ' || e.key === 'Enter') && $('[data-reveal]')){ e.preventDefault(); $('[data-reveal]').click(); }
+    else if (R.revealed && ['1', '2', '3'].includes(e.key)){ rate(['forgot', 'reviewing', 'mastered'][+e.key - 1]); }
+  }
+  if (r === 'quiz' && Q.phase === 'q'){
+    const idx = {a:0, b:1, c:2, d:3, 1:0, 2:1, 3:2, 4:3}[e.key.toLowerCase()];
+    if (Q.answered === null && idx !== undefined){ const b = $$('.opt')[idx]; if (b) b.click(); }
+    else if (Q.answered !== null && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); nextQ(); }
+  }
+});
+
+/* ---------- boot ---------- */
+applyTheme();
+initStudy();
+onRoute();
+window.addEventListener('load', () => checkOverflow());
+})();
+</script>
+</body>
+</html>
